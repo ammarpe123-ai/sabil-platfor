@@ -60,7 +60,7 @@ function weatherPass(t){
   const sway=Math.sin(t*.0014+i*1.7)*8;
   ctx.globalAlpha=.13+(Math.sin(t*.001+i)*.09);
   if(biome==="emerald-forest"){
-   ctx.translate(x,y);ctx.rotate(Math.sin(t*.002+i)*.7);ctx.fillStyle=i%2?"#a9d68a":"#d3b879";ctx.beginPath();ctx.ellipse(0,0,2.2,5,0,0,Math.PI*2);ctx.fill();ctx.setTransform(1,0,0,1,0,0);ctx.translate(ox,oy);ctx.scale(scale,scale);
+   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*.002+i)*.7);ctx.fillStyle=i%2?"#a9d68a":"#d3b879";ctx.beginPath();ctx.ellipse(0,0,2.2,5,0,0,Math.PI*2);ctx.fill();ctx.restore();
   }else if(biome==="frostbound-peaks"){
    ctx.fillStyle="#e8f7ff";ctx.beginPath();ctx.arc(x+sway,y,1+(i%3)*.65,0,Math.PI*2);ctx.fill();
   }else if(biome==="ember-wastes"){
