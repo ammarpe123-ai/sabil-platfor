@@ -91,13 +91,18 @@ const artLayers=[
  {src:"./assets/ruins-foreground.svg",speed:.24,image:null}
 ];
 function drawArtLayers(){
+ ctx.save();
+ const phase=Math.floor(p.x/900)%4;
+ const sceneOpacity=[.98,.72,.42,.82][phase];
  for(const layer of artLayers){
   if(!layer.image){const img=new Image();layer.image=img;img.onload=()=>draw();img.src=layer.src;continue;}
   const img=layer.image;
   if(!img.complete||!img.naturalWidth)continue;
   const sx=Math.max(0,Math.min(img.naturalWidth-W,camera*layer.speed));
+  ctx.globalAlpha=sceneOpacity;
   ctx.drawImage(img,sx,0,W,H,0,0,W,H);
  }
+ ctx.restore();
 }
 function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#080a13";ctx.fillRect(0,0,vw,vh);ctx.translate(ox,oy);ctx.scale(scale,scale);let t=performance.now();ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);bg();drawArtLayers();cinematicDepth(t);atmosphere(t);ground();groundDetailPass(t);ruinDetails(t);biomeLandmarks(t);torch(t);crystals.forEach(c=>{if(!c.taken)drawCrystal(c,t)});enemies.forEach(e=>drawEnemy(e,t));projectiles.forEach(q=>{const x=q.x-camera;ctx.save();ctx.shadowBlur=18;ctx.shadowColor=q.type==="orb"?"#b18cff":"#d9eaa8";ctx.fillStyle=q.type==="orb"?"#c3a0ff":"#e8edc2";ctx.beginPath();if(q.type==="arrow"){ctx.translate(x,q.y);ctx.rotate(Math.atan2(q.vy,q.vx));ctx.fillRect(-12,-2,20,4);ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(17,-5);ctx.lineTo(17,5);ctx.fill()}else if(q.type==="shockwave"){ctx.fillStyle="#ff986b";ctx.beginPath();ctx.ellipse(x,q.y,24,7,0,0,Math.PI*2);ctx.fill()}else{ctx.arc(x,q.y,9+Math.sin(q.phase*12)*1.5,0,Math.PI*2);ctx.fill()}ctx.restore()});playerDraw(t);playerRimlight(t);particles.forEach(a=>{ctx.globalAlpha=Math.max(0,a.life/.9);ctx.fillStyle=a.color;ctx.beginPath();ctx.arc(a.x-camera,a.y,a.size,0,7);ctx.fill()});ctx.globalAlpha=1;ctx.restore()}function loop(now){if(state!=="playing")return;const frame=Math.min(.1,(now-last)/1000||0);last=now;slowMo=Math.min(1,slowMo+frame*2.2);accumulator=Math.min(accumulator+frame*slowMo,.1);const step=1/60;let steps=0;while(accumulator>=step&&steps<4&&state==="playing"){update(step);accumulator-=step;steps++}if(steps===4&&accumulator>=step)accumulator=0;draw();if(state==="playing")raf=requestAnimationFrame(loop)}resize();draw()})();
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state==="playing")pause()});
