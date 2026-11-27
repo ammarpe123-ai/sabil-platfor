@@ -3,14 +3,14 @@ test("boss advances through three health phases",()=>{assert.equal(c.bossPhase(9
 
 test("dash is available only after cooldown and outside an active dash",()=>{assert.equal(c.dashAvailable(0,false),true);assert.equal(c.dashAvailable(0.1,false),false);assert.equal(c.dashAvailable(0,true),false);});
 
-test("third strike in the attack chain deals heavy damage",()=>{assert.equal(c.attackDamage(1),1);assert.equal(c.attackDamage(2),1);assert.equal(c.attackDamage(3),2);});
+test("fourth strike in the attack chain deals heavy damage",()=>{assert.equal(c.attackDamage(1),1);assert.equal(c.attackDamage(2),1);assert.equal(c.attackDamage(3),1);assert.equal(c.attackDamage(4),2);});
 
 
 test("movement controls map left and right buttons to screen direction",()=>{assert.equal(c.movementAxis(true,false),-1);assert.equal(c.movementAxis(false,true),1);assert.equal(c.movementAxis(false,false),0);assert.equal(c.movementAxis(true,true),0)});
-test("three-hit sword chain has visibly increasing reach and heavy finisher",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:76});assert.deepEqual(c.attackProfile(2),{damage:1,reach:94});assert.deepEqual(c.attackProfile(3),{damage:2,reach:116})});
+test("four-hit sword chain has distinct reach and a heavy fourth finisher",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:78,vertical:8});assert.deepEqual(c.attackProfile(2),{damage:1,reach:98,vertical:7});assert.deepEqual(c.attackProfile(3),{damage:1,reach:88,vertical:2});assert.deepEqual(c.attackProfile(4),{damage:2,reach:124,vertical:3})});
 
 test("touch buttons map their physical screen side to the matching world direction",()=>{assert.equal(c.touchMovementKey("left"),"left");assert.equal(c.touchMovementKey("right"),"right");assert.equal(c.touchMovementKey("jump"),"jump");});
-test("sword chain reach is distinct and finisher is strongest",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:76});assert.deepEqual(c.attackProfile(2),{damage:1,reach:94});assert.deepEqual(c.attackProfile(3),{damage:2,reach:116});});
+test("fourth sword strike is the strongest attack profile",()=>{assert.equal(c.attackProfile(4).damage,2);assert.ok(c.attackProfile(4).reach>c.attackProfile(1).reach);});
 
 test("attack box reaches targets in front on both facing directions",()=>{const player={x:100,y:100,w:34,h:58};const right=c.attackBox(player,1,80);const left=c.attackBox(player,-1,80);assert.equal(c.overlaps(right,{x:160,y:110,w:30,h:40}),true);assert.equal(c.overlaps(right,{x:20,y:110,w:30,h:40}),false);assert.equal(c.overlaps(left,{x:40,y:110,w:30,h:40}),true);assert.equal(c.overlaps(left,{x:180,y:110,w:30,h:40}),false)});
 test("attack box does not hit targets outside vertical reach",()=>{const player={x:100,y:100,w:34,h:58};const box=c.attackBox(player,1,80);assert.equal(c.overlaps(box,{x:160,y:20,w:30,h:30}),false)});

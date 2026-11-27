@@ -11,7 +11,7 @@ test("world extends in chunks and cycles through biome themes without a victory 
 test("biome landmarks, day-night tint and rolling checkpoints are implemented",()=>{assert.match(game,/function biomeLandmarks\(t\)/);assert.match(game,/const dayTint=/);assert.match(game,/p\.checkpoint=Math\.floor\(p\.x\/1400\)\*1400/)});
 test("endless restart clears generated world objects",()=>{assert.match(game,/platforms\.splice\(0,platforms\.length,\.\.\.basePlatforms\)/);assert.match(game,/spikes\.splice\(0,spikes\.length,\.\.\.baseSpikes\)/);assert.match(game,/crystals\.splice\(0,crystals\.length,\.\.\.baseCrystals\)/)});
 
-test("combat has a four-step sword combo with a distinct heavy finisher",()=>{assert.match(game,/attackChain%4/);assert.match(game,/attackChain===4/);assert.match(game,/reach:124/);});
+test("combat has a four-step sword combo with a distinct heavy finisher",()=>{assert.match(game,/attackChain%4/);assert.match(game,/attackChain===4/);assert.match(game,/C\.attackProfile\(attackChain\)/);});
 test("ranged enemy shots lead the player's movement",()=>{assert.match(game,/p\.vx\*lead/);assert.match(game,/type==="arrow"\?\.24/);});
 test("night sky uses stronger darkness and stars are restricted to night and dusk",()=>{assert.match(game,/#07102a88/);assert.match(game,/phase===0\|\|phase===3/);});
 test("render loop uses bounded fixed simulation steps",()=>{assert.match(game,/const step=1\/60/);assert.match(game,/steps<4/);});
