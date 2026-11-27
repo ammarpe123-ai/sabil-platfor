@@ -17,3 +17,6 @@ test("attack box does not hit targets outside vertical reach",()=>{const player=
 
 test("attack damage is applied once and health never drops below zero",()=>{assert.equal(c.applyAttackDamage(2,1),1);assert.equal(c.applyAttackDamage(1,1),0);assert.equal(c.applyAttackDamage(1,3),0);assert.equal(c.applyAttackDamage(0,3),0)});
 test("attack boxes overlap a ground enemy at matching height in both directions",()=>{const p={x:100,y:380,w:34,h:58};const right=c.attackBox(p,1,116);const left=c.attackBox(p,-1,116);assert.equal(c.overlaps(right,{x:180,y:390,w:36,h:48}),true);assert.equal(c.overlaps(left,{x:18,y:390,w:36,h:48}),true)});
+
+test("enemy combat profiles provide distinct melee, archer and mage behavior",()=>{assert.equal(c.enemyProfile("melee").range,78);assert.ok(c.enemyProfile("archer").range>c.enemyProfile("melee").range);assert.notEqual(c.enemyProfile("mage").speed,c.enemyProfile("archer").speed)});
+test("biomes rotate predictably as endless distance increases",()=>{assert.equal(c.biomeForDistance(0),"moonlit-ruins");assert.equal(c.biomeForDistance(2200),"emerald-forest");assert.equal(c.biomeForDistance(4400),"frostbound-peaks");assert.equal(c.biomeForDistance(6600),"ember-wastes");assert.equal(c.biomeForDistance(8800),"moonlit-ruins")});
