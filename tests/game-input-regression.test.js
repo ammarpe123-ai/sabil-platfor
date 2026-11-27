@@ -71,3 +71,6 @@ test("Phaser 4 hit reactions create short-lived impact particles and grant hero 
 
 test("Phaser 4 adds a timed dodge with cooldown and temporary invulnerability",()=>{assert.ok(phaser4Js.includes('dodge:"SHIFT"'));assert.ok(phaser4Js.includes("this.dodgeTimer=.27"));assert.ok(phaser4Js.includes("this.dodgeCooldown=.72"));assert.ok(phaser4Js.includes("this.heroInvuln=Math.max(this.heroInvuln,.34)"));assert.match(phaser4Html,/data-key="dodge"/);});
 test("Phaser 4 character motion has grounded movement, idle breathing and jump/fall pose feedback",()=>{assert.ok(phaser4Js.includes("this.motionClock+=dt"));assert.ok(phaser4Js.includes("Math.abs(h.speed)>40"));assert.ok(phaser4Js.includes("airborne?(h.vy<0?-9:7)"));assert.ok(phaser4Js.includes("this.body.setScale((142/256)"));});
+
+test("Phaser 4 defeat freezes player simulation until explicit restart input",()=>{const update=phaser4Js.slice(phaser4Js.indexOf("update(_,delta)"),phaser4Js.indexOf("updateCombat(dt)"));assert.ok(update.indexOf("if(this.heroDefeated)")<update.indexOf("const l=this.keys.left"));assert.ok(update.includes("this.drawHud();return;"));});
+test("Phaser 4 dodge has a distinct lean pose and invulnerability flicker",()=>{assert.ok(phaser4Js.includes("dodging?-h.face*13"));assert.ok(phaser4Js.includes("this.body.setAlpha(this.heroInvuln>0"));});
