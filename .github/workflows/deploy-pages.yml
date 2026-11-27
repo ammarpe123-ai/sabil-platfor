@@ -32,9 +32,13 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - name: Deploy
         id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Retry deployment if Pages API briefly misses the uploaded artifact
+        if: ${{ failure() && steps.upload.outcome == 'success' }}
         uses: actions/deploy-pages@v4
