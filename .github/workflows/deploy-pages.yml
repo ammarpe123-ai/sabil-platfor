@@ -36,9 +36,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Wait for Pages artifact metadata to become available
+        run: sleep 10
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Wait before retrying Pages deployment
+        if: ${{ failure() && steps.upload.outcome == 'success' }}
+        run: sleep 10
       - name: Retry deployment if Pages API briefly misses the uploaded artifact
         if: ${{ failure() && steps.upload.outcome == 'success' }}
         uses: actions/deploy-pages@v4
