@@ -21,3 +21,6 @@ test("perfect dodge creates a counter and short slow motion",()=>{assert.match(g
 test("incoming melee and projectiles can be blocked or parried",()=>{assert.match(game,/C\.guardOutcome/);assert.match(game,/hurt\(false,"projectile"/);assert.match(game,/hurt\(false,"melee"/);assert.match(game,/e\.stun=Math\.max/)});
 test("aerial attacks bounce the player into follow-up attacks",()=>{assert.match(game,/p\.airAttack/);assert.match(game,/C\.airBounce/);assert.match(game,/attackProfile\(activeChain\)/)});
 test("touch controller exposes a dedicated guard control",()=>{const html=fs.readFileSync(path.join(__dirname,"..","play.html"),"utf8");assert.match(html,/data-control="guard"/);assert.match(html,/guardValue/)});
+
+test("enemy animation derives its walk pose from actual AI movement, not an unused velocity field",()=>{assert.match(game,/const startX=e\.x/);assert.match(game,/e\.moveAmount=Math\.min\(1,Math\.abs\(e\.x-startX\)/);assert.match(game,/const moving=\(e\.moveAmount\|\|0\)>.12/);});
+test("camera follows the player with bounded smoothing and enemy drawing culls offscreen sprites",()=>{assert.match(game,/camera=C\.approach\(camera,Math\.max\(0,p\.x-330\)/);assert.match(game,/if\(x<-150\|\|x>W\+150\)return/);});

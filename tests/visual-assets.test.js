@@ -25,3 +25,5 @@ test("service worker pre-caches all illustrated panorama assets", () => {
     assert.ok(sw.includes("./assets/" + asset), "offline shell missing " + asset);
   }
 });
+
+test("biome weather particles are included in the live render pass",()=>{const game=read("game.js");assert.ok(game.includes("function weatherPass(t)"));assert.match(game,/atmosphere\(t\);weatherPass\(t\);ground\(\)/);});
