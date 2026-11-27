@@ -32,7 +32,7 @@ function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
  s.x=clamp(s.x+s.vx*dt,world.minX,world.maxX);s.y+=s.vy*dt;s.onGround=false;
  if(s.y>=world.groundY){s.y=world.groundY;s.vy=0;s.onGround=true;}return s;
 }
-function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:0};}
+function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1};}
 function startAttack(s,options=false){
  const o=typeof options==="boolean"?{heavy:options}:options||{};if(s.cooldown>0)return null;
  let p;
