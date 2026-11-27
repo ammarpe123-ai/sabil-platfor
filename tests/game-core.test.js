@@ -14,3 +14,6 @@ test("sword chain reach is distinct and finisher is strongest",()=>{assert.deepE
 
 test("attack box reaches targets in front on both facing directions",()=>{const player={x:100,y:100,w:34,h:58};const right=c.attackBox(player,1,80);const left=c.attackBox(player,-1,80);assert.equal(c.overlaps(right,{x:160,y:110,w:30,h:40}),true);assert.equal(c.overlaps(right,{x:20,y:110,w:30,h:40}),false);assert.equal(c.overlaps(left,{x:40,y:110,w:30,h:40}),true);assert.equal(c.overlaps(left,{x:180,y:110,w:30,h:40}),false)});
 test("attack box does not hit targets outside vertical reach",()=>{const player={x:100,y:100,w:34,h:58};const box=c.attackBox(player,1,80);assert.equal(c.overlaps(box,{x:160,y:20,w:30,h:30}),false)});
+
+test("attack damage is applied once and health never drops below zero",()=>{assert.equal(c.applyAttackDamage(2,1),1);assert.equal(c.applyAttackDamage(1,1),0);assert.equal(c.applyAttackDamage(1,3),0);assert.equal(c.applyAttackDamage(0,3),0)});
+test("attack boxes overlap a ground enemy at matching height in both directions",()=>{const p={x:100,y:380,w:34,h:58};const right=c.attackBox(p,1,116);const left=c.attackBox(p,-1,116);assert.equal(c.overlaps(right,{x:180,y:390,w:36,h:48}),true);assert.equal(c.overlaps(left,{x:18,y:390,w:36,h:48}),true)});
