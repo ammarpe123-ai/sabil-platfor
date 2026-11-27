@@ -4,3 +4,5 @@ test("boss advances through three health phases",()=>{assert.equal(c.bossPhase(9
 test("dash is available only after cooldown and outside an active dash",()=>{assert.equal(c.dashAvailable(0,false),true);assert.equal(c.dashAvailable(0.1,false),false);assert.equal(c.dashAvailable(0,true),false);});
 
 test("third strike in the attack chain deals heavy damage",()=>{assert.equal(c.attackDamage(1),1);assert.equal(c.attackDamage(2),1);assert.equal(c.attackDamage(3),2);});
+
+test("analog stick applies deadzone and normalized direction",()=>{assert.equal(c.stickAxis(0,50),0);assert.equal(c.stickAxis(4,50),0);assert.ok(c.stickAxis(25,50)>0);assert.equal(c.stickAxis(50,50),1);assert.equal(c.stickAxis(-50,50),-1);assert.equal(c.stickAxis(50,0),0)});
