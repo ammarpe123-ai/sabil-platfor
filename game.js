@@ -93,7 +93,10 @@ function playerDraw(t){
  ctx.save();
  const moving=Math.abs(p.vx)>38&&p.ground;
  const bob=moving?Math.abs(Math.sin(p.anim*1.7))*1.5:Math.sin(p.anim*.65)*.7;
- ctx.translate(p.x-camera+17,p.y+61+bob);\n const gait=moving?Math.sin(p.anim*1.7):0;\n ctx.rotate(p.slash>0?(attackChain===2?-.075:attackChain===4?.11:attackChain===6?-.12:0):gait*.018);\n ctx.scale(1+gait*.018,1-Math.abs(gait)*.012);
+ ctx.translate(p.x-camera+17,p.y+61+bob);
+ const gait=moving?Math.sin(p.anim*1.7):0;
+ ctx.rotate(p.slash>0?(attackChain===2?-.075:attackChain===4?.11:attackChain===6?-.12:0):gait*.018);
+ ctx.scale(1+gait*.018,1-Math.abs(gait)*.012);
  if(p.face<0)ctx.scale(-1,1);
  if(p.inv>0&&Math.floor(t/85)%2===0)ctx.globalAlpha=.42;
  ctx.shadowBlur=16;ctx.shadowColor="#8b78ff66";
@@ -149,7 +152,8 @@ for(let i=0;i<24;i++){
  cloudCtx.fillStyle=haze;cloudCtx.beginPath();cloudCtx.ellipse(x,y,rx*1.35,ry*1.9,0,0,Math.PI*2);cloudCtx.fill();
  cloudCtx.fillStyle="#d9d9ed35";
  for(let l=0;l<4;l++){cloudCtx.beginPath();cloudCtx.ellipse(x-rx*.48+l*rx*.32,y-ry*.22-(l%2)*5,rx*.48,ry*(.8+(l%2)*.25),0,0,Math.PI*2);cloudCtx.fill()}
-}\nfunction cinematicDepth(t){
+}
+function cinematicDepth(t){
  const biome=C.biomeForDistance(p.x),phase=Math.floor(gameTime/45)%4;
  const skyTone=biome==="frostbound-peaks"?"#c9e9ff":biome==="ember-wastes"?"#ff9a70":biome==="emerald-forest"?"#b9e9b2":"#c9c2ff";
  ctx.save();
