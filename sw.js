@@ -1,1 +1,21 @@
-const CACHE_NAME="sabil-static-v4";const APP_SHELL=["./","./index.html","./styles.css","./app.js","./play.html","./game.css","./game.js","./game-core.js","./manifest.webmanifest","./icons/sabil.svg"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL)));self.skipWaiting()});self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim()});self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE_NAME).then(cache=>cache.put(e.request,copy))}return r}).catch(()=>caches.match("./index.html"))))});
+const CACHE_NAME="sabil-static-v5";
+const APP_SHELL=["./","./index.html","./styles.css","./app.js","./play.html","./game.css","./game.js","./game-core.js","./manifest.webmanifest","./icons/sabil.svg"];
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting()});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim()});
+self.addEventListener("fetch",event=>{
+ if(event.request.method!=="GET")return;
+ const url=new URL(event.request.url);
+ if(url.origin!==self.location.origin)return;
+ const freshAsset=event.request.mode==="navigate"||/\\.(?:html|js|css)$/.test(url.pathname);
+ if(freshAsset){
+  event.respondWith(fetch(event.request).then(response=>{
+   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy))}
+   return response;
+  }).catch(()=>caches.match(event.request).then(cached=>cached||caches.match("./index.html"))));
+  return;
+ }
+ event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
+  if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy))}
+  return response;
+ }).catch(()=>caches.match("./index.html"))));
+});

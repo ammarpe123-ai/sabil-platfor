@@ -8,3 +8,6 @@ test("third strike in the attack chain deals heavy damage",()=>{assert.equal(c.a
 
 test("movement controls map left and right buttons to screen direction",()=>{assert.equal(c.movementAxis(true,false),-1);assert.equal(c.movementAxis(false,true),1);assert.equal(c.movementAxis(false,false),0);assert.equal(c.movementAxis(true,true),0)});
 test("three-hit sword chain has visibly increasing reach and heavy finisher",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:60});assert.deepEqual(c.attackProfile(2),{damage:1,reach:74});assert.deepEqual(c.attackProfile(3),{damage:2,reach:92})});
+
+test("touch buttons map their physical screen side to the matching world direction",()=>{assert.equal(c.touchMovementKey("left"),"right");assert.equal(c.touchMovementKey("right"),"left");assert.equal(c.touchMovementKey("jump"),"jump");});
+test("sword chain reach is distinct and finisher is strongest",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:76});assert.deepEqual(c.attackProfile(2),{damage:1,reach:94});assert.deepEqual(c.attackProfile(3),{damage:2,reach:116});});
