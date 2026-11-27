@@ -1,5 +1,5 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const game=fs.readFileSync(path.join(__dirname,"..","game.js"),"utf8");
+const game=fs.readFileSync(path.join(__dirname,"..","game.js"),"utf8"),core=fs.readFileSync(path.join(__dirname,"..","game-core.js"),"utf8");
 test("mobile left and right buttons pass their own physical direction to the game state",()=>{assert.match(game,/const k=C\.touchMovementKey\(b\.dataset\.control\)/);assert.match(game,/keys\[k\]=true/);assert.match(game,/keys\[k\]=false/)});
 test("sword collision resolver is called during the live update loop",()=>{assert.match(game,/function resolveAttackHits\(\)/);assert.match(game,/updateEnemyAI\(dt\);resolveAttackHits\(\);spikes\.forEach/)});
 test("each sword swing resets its one-hit-per-enemy guard",()=>{assert.match(game,/attackHitTargets\.clear\(\)}/);assert.match(game,/attackHitTargets\.has\(index\)/);assert.match(game,/attackHitTargets\.add\(index\)/)});
@@ -29,7 +29,7 @@ test("enemies continuously face the player instead of waiting for an attack wind
 
 test("restarting a run clears enemy stun and animation state",()=>{assert.match(game,/e\.stun=0;e\.moveAmount=0;e\.aim=0;e\.x=e\.base/);});
 
-test("six-step combo cycles through six directional attack profiles",()=>{assert.match(game,/attackChain%6/);assert.match(game,/angle:"rising"/);assert.match(game,/angle:"overhead"/);assert.match(game,/angle:"reverse"/);assert.match(game,/angle:"thrust"/)});
+test("six-step combo uses six directional profiles plus charged, counter and aerial variants",()=>{assert.match(game,/attackChain%6/);for(const angle of ["horizontal","rising","cross","overhead","reverse","thrust","charged","counter","air"])assert.match(core,new RegExp(`angle:"${angle}"`));assert.match(game,/C\.attackProfile\(activeChain\)/)});
 test("movement acceleration and braking are strengthened",()=>{assert.match(game,/dir\*300,2500\*control\*dt/);assert.match(game,/p\.ground\?3200:820/)});
-test("day and night phases advance with elapsed game time",()=>{assert.match(game,/Math\.floor\(p\.anim\/405\)%4/)});
-test("hero sprite draw size and anchor are adjusted together",()=>{assert.match(game,/p\.y\+61\+bob/);assert.match(game,/,-40,-112,80,112\)/)});
+test("day and night phases use elapsed simulation time independently of hero animation",()=>{assert.match(game,/gameTime=0/);assert.match(game,/gameTime\+=dt/);assert.match(game,/Math\.floor\(gameTime\/45\)%4/)});
+test("hero body motion is synchronized with run and attack states",()=>{assert.match(game,/p\.y\+61\+bob/);assert.match(game,/ctx\.rotate\(p\.slash>0/);assert.match(game,/ctx\.scale\(1\+gait\*\.018/);assert.match(game,/,-40,-112,80,112\)/)});
