@@ -1,0 +1,1 @@
+{"name":"sabil-platform","version":"0.3.0","private":true,"description":"Persian 2D action and adventure game platform","scripts":{"test":"node --test"},"engines":{"node":">=20"}}
