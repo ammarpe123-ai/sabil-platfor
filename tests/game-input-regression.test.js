@@ -24,3 +24,5 @@ test("touch controller exposes a dedicated guard control",()=>{const html=fs.rea
 
 test("enemy animation derives its walk pose from actual AI movement, not an unused velocity field",()=>{assert.match(game,/const startX=e\.x/);assert.match(game,/e\.moveAmount=Math\.min\(1,Math\.abs\(e\.x-startX\)/);assert.match(game,/const moving=\(e\.moveAmount\|\|0\)>.12/);});
 test("camera follows the player with bounded smoothing and enemy drawing culls offscreen sprites",()=>{assert.match(game,/camera=C\.approach\(camera,Math\.max\(0,p\.x-330\)/);assert.match(game,/if\(x<-150\|\|x>W\+150\)return/);});
+
+test("enemies continuously face the player instead of waiting for an attack windup",()=>{assert.match(game,/e\.aim=Math\.atan2\(dy,dx\)/);});
