@@ -8,7 +8,7 @@ const W=960,H=540,GROUND=438;
 class CombatLab extends Phaser.Scene{
  constructor(){super("CombatLab");this.controls={left:false,right:false,jump:false,attack:false,heavy:false};this.combo=0;this.attackLock=0;this.jumpReady=true;this.player={x:180,y:GROUND,vy:0,face:1,speed:0};}
  create(){
-  this.cameras.main.setBackgroundColor("#090b19");this.physics.world.setBounds(0,0,2600,H);
+  this.cameras.main.setBackgroundColor("#090b19");
   this.drawWorld();this.createHero();this.createDummy();
   this.cameras.main.setBounds(0,0,2600,H);this.cameras.main.startFollow(this.heroRoot,true,.08,.08);
   this.keys=this.input.keyboard.addKeys({left:"LEFT",right:"RIGHT",jump:"SPACE",attack:"J",heavy:"K"});
@@ -31,7 +31,7 @@ class CombatLab extends Phaser.Scene{
  capsule(parent,x,y,w,h,color){const g=this.add.graphics();g.fillStyle(color,1);g.fillRoundedRect(x,y,w,h,Math.min(w,h)/2);parent.add(g);return g;}
  createHero(){
   this.shadow=this.add.ellipse(0,GROUND+2,66,15,0x02030b,.65);
-  this.heroRoot=this.add.container(this.player.x,this.player.y);this.add.existing(this.heroRoot);
+  this.heroRoot=this.add.container(this.player.x,this.player.y);
   this.cape=this.add.graphics();this.cape.fillStyle(0x211c3e,1);this.cape.fillPoints([new Phaser.Geom.Point(-7,-78),new Phaser.Geom.Point(-22,-65),new Phaser.Geom.Point(-30,-8),new Phaser.Geom.Point(7,-24),new Phaser.Geom.Point(8,-77)],true);this.heroRoot.add(this.cape);
   this.legs=[];
   for(const x of [-9,8]){const pivot=this.add.container(x,-25);this.capsule(pivot,-5,0,11,26,x<0?0x252941:0x30314c);this.capsule(pivot,-4,20,9,23,0x171c31);const boot=this.add.graphics();boot.fillStyle(0x101421,1);boot.fillRoundedRect(-7,39,18,8,3);pivot.add(boot);this.heroRoot.add(pivot);this.legs.push(pivot);}
