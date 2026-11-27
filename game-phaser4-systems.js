@@ -32,18 +32,18 @@ function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
  s.x=clamp(s.x+s.vx*dt,world.minX,world.maxX);s.y+=s.vy*dt;s.onGround=false;
  if(s.y>=world.groundY){s.y=world.groundY;s.vy=0;s.onGround=true;}return s;
 }
-function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1};}
+function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1,elapsed:0,cancelDelay:0,cancelWindow:false};}
 function startAttack(s,options=false){
- const o=typeof options==="boolean"?{heavy:options}:options||{};if(s.cooldown>0)return null;
+ const o=typeof options==="boolean"?{heavy:options}:options||{};if(s.cooldown>0&&!s.cancelWindow)return null;
  let p;
  if(o.counter)p=o.air?SPECIAL.airCounter:SPECIAL.counter;
  else if(o.charged)p=SPECIAL.charged;
  else if(o.air){s.airChain=(s.airChain+1)%2;p=s.airChain?SPECIAL.airFinisher:SPECIAL.air;}
  else if(o.heavy)p=SPECIAL.heavy;
  else{s.comboIndex=s.comboWindow>0?(s.comboIndex+1)%6:0;p=PROFILES[s.comboIndex];}
- s.profile={...p};s.cooldown=p.cooldown;s.comboWindow=1.02;s.active=p.active;s.hitTargets=[];return s.profile;
+ s.profile={...p};s.cooldown=p.cooldown;s.comboWindow=1.02;s.active=p.active;s.hitTargets=[];s.elapsed=0;s.cancelDelay=p.active+.065;s.cancelWindow=false;return s.profile;
 }
-function stepCombat(s,dt){s.cooldown=Math.max(0,s.cooldown-dt);s.comboWindow=Math.max(0,s.comboWindow-dt);s.active=Math.max(0,s.active-dt);if(s.active===0)s.profile=null;}
+function stepCombat(s,dt){s.cooldown=Math.max(0,s.cooldown-dt);s.comboWindow=Math.max(0,s.comboWindow-dt);s.active=Math.max(0,s.active-dt);s.elapsed+=dt;s.cancelWindow=s.cooldown>0&&s.elapsed>=s.cancelDelay;if(s.active===0)s.profile=null;}
 function attackBox(hero,profile){if(!profile)return null;const y=hero.y-142+(178-profile.height)/2;return{x:hero.face>0?hero.x+16:hero.x-profile.reach+16,y,w:profile.reach,h:profile.height};}
 function intersects(a,b){return !!a&&!!b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 function chargeReady(seconds){return seconds>=.42;}
