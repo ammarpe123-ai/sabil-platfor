@@ -22,8 +22,11 @@ test("six distinct enemy and boss silhouettes are present and wired to renderer"
   const svg = read("assets/enemy-atlas.svg");
   assert.ok(game.includes('enemyAtlas.src="./assets/enemy-atlas.svg"'));
   assert.ok(game.includes("frame*cell,0,cell,cell"));
-  assert.match(svg, /viewBox="0 0 960 160"/);
-  assert.equal((svg.split('<g transform="translate(').length - 1), 6);
+  assert.ok(game.includes("const pose=(e.windup>0||e.hitFlash>0)?2"));
+  assert.ok(game.includes("moving&&Math.sin(e.phase*5.2)>0"));
+  assert.ok(svg.includes("skewX(-8)"));
+  assert.match(svg, /viewBox="0 0 2880 160"/);
+  assert.equal((svg.split('<g transform="translate(').length - 1), 18);
   for (const style of ["warden", "stormcaller", "colossus", "archer", "mage"]) {
     assert.ok(game.includes(style), "missing enemy style mapping: " + style);
   }
@@ -38,4 +41,15 @@ test("enemy rendering has phase-aware boss sigils and role-specific attack teleg
   assert.ok(game.includes('e.type==="archer"&&!boss'));
   assert.ok(game.includes('e.type==="mage"&&!boss'));
   assert.ok(game.includes("Math.cos(e.aim)<0"));
+});
+
+
+test("enemy atlas contains three distinct animation poses for all six enemy classes", () => {
+  const svg = read("assets/enemy-atlas.svg");
+  const game = read("game.js");
+  assert.match(svg, /width="2880" height="160" viewBox="0 0 2880 160"/);
+  assert.equal((svg.match(/<g transform="translate\(/g) || []).length, 24);
+  assert.ok(game.includes("const character=boss?"));
+  assert.ok(game.includes("const pose=(e.windup>0||e.hitFlash>0)?2"));
+  assert.ok(game.includes("const frame=character*3+pose"));
 });

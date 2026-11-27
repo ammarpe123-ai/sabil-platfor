@@ -4,7 +4,10 @@ enemyAtlas.src="./assets/enemy-atlas.svg";
 function drawEnemy(e,t){
  if(!e.alive)return;
  const boss=!!e.boss,x=e.x-camera,style=boss?e.bossStyle:"";
- const frame=boss?(style==="stormcaller"?4:style==="colossus"?5:3):(e.type==="archer"?1:e.type==="mage"?2:0);
+ const character=boss?(style==="stormcaller"?4:style==="colossus"?5:3):(e.type==="archer"?1:e.type==="mage"?2:0);
+ const moving=Math.abs(e.vx||0)>18;
+ const pose=(e.windup>0||e.hitFlash>0)?2:(moving&&Math.sin(e.phase*5.2)>0?1:0);
+ const frame=character*3+pose;
  const cell=160,h=boss?126:82,w=boss?104:62;
  const wind=e.windup>0,hurt=e.hitFlash>0;
  const hpRatio=e.maxHp>0?Math.max(0,Math.min(1,e.hp/e.maxHp)):0;
