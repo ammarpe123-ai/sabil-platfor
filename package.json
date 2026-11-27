@@ -1,0 +1,12 @@
+{
+  "name": "sabil-platform",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Persian skill and brain game platform",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
