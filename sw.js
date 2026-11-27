@@ -1,5 +1,5 @@
-const CACHE_NAME="sabil-static-v32";
-const APP_SHELL=["./","./index.html","./styles.css","./app.js","./play.html","./game.css","./game.js","./game-core.js","./manifest.webmanifest","./icons/sabil.svg","./assets/sky-panorama.svg","./assets/temple-panorama.svg","./assets/ruins-foreground.svg","./assets/hero-warrior.svg","./assets/enemy-atlas.svg"];
+const CACHE_NAME="sabil-static-v33";
+const APP_SHELL=["./","./index.html","./styles.css","./app.js","./play.html","./play-phaser4.html","./game.css","./game-phaser4.css","./game-phaser4.js","./game.js","./game-core.js","./manifest.webmanifest","./icons/sabil.svg","./assets/sky-panorama.svg","./assets/temple-panorama.svg","./assets/ruins-foreground.svg","./assets/hero-warrior.svg","./assets/enemy-atlas.svg","./assets/temple-sky.svg","./assets/temple-ruins.svg","./assets/temple-floor.svg","./assets/hero-shadowblade.svg","./assets/guardian-warden.svg","./assets/hero-sword.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting()});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim()});
 self.addEventListener("fetch",event=>{
