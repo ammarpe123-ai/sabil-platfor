@@ -9,4 +9,4 @@ test("non-boss enemies have distinct attack AI and ranged projectiles",()=>{asse
 test("world extends in chunks and cycles through biome themes without a victory gate",()=>{assert.match(game,/function extendWorld\(\)/);assert.match(game,/world\+=2400/);assert.match(game,/C\.biomeForDistance\(p\.x\)/);assert.doesNotMatch(game,/finish\(true\)/)});
 
 test("biome landmarks, day-night tint and rolling checkpoints are implemented",()=>{assert.match(game,/function biomeLandmarks\(t\)/);assert.match(game,/const dayTint=/);assert.match(game,/p\.checkpoint=Math\.floor\(p\.x\/1400\)\*1400/)});
-test("endless restart clears generated world objects",()=>{assert.match(game,/platforms\.length=basePlatformCount/);assert.match(game,/spikes\.length=baseSpikeCount/);assert.match(game,/crystals\.length=baseCrystalCount/)});
+test("endless restart clears generated world objects",()=>{assert.match(game,/platforms\.splice\(0,platforms\.length,\.\.\.basePlatforms\)/);assert.match(game,/spikes\.splice\(0,spikes\.length,\.\.\.baseSpikes\)/);assert.match(game,/crystals\.splice\(0,crystals\.length,\.\.\.baseCrystals\)/)});
