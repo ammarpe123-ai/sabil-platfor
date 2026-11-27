@@ -26,3 +26,5 @@ test("enemy animation derives its walk pose from actual AI movement, not an unus
 test("camera follows the player with bounded smoothing and enemy drawing culls offscreen sprites",()=>{assert.match(game,/camera=C\.approach\(camera,Math\.max\(0,p\.x-330\)/);assert.match(game,/if\(x<-150\|\|x>W\+150\)return/);});
 
 test("enemies continuously face the player instead of waiting for an attack windup",()=>{assert.match(game,/e\.aim=Math\.atan2\(dy,dx\)/);});
+
+test("restarting a run clears enemy stun and animation state",()=>{assert.match(game,/e\.stun=0;e\.moveAmount=0;e\.aim=0;e\.x=e\.base/);});
