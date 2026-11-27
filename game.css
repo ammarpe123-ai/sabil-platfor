@@ -6,3 +6,10 @@
 /* Mobile controller: keep physical left/right order independent of RTL text direction. */
 .touch{direction:ltr;left:calc(18px + env(safe-area-inset-left));right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));align-items:center}.move,.actions{direction:ltr;gap:10px}.touch button{display:grid;place-items:center;min-width:58px;min-height:58px;font-size:25px;line-height:1}.touch .attack{min-width:70px;min-height:70px}.touch .jump{min-width:62px;min-height:62px}.touch .dash{min-width:52px;min-height:52px}
 @media(max-height:430px) and (orientation:landscape){.touch{bottom:calc(9px + env(safe-area-inset-bottom))}.touch button{min-width:52px;min-height:52px}.touch .attack{min-width:62px;min-height:62px}.touch .jump{min-width:56px;min-height:56px}.touch .dash{min-width:48px;min-height:48px}}
+
+/* Analog movement control for touch screens */
+.move{width:142px;height:142px;display:grid;place-items:center}
+.stick{position:relative;width:132px;height:132px;border:1px solid #d5c6ff70;border-radius:50%;background:radial-gradient(circle at 50% 45%,#34405d99,#11182acc 72%);box-shadow:inset 0 0 25px #0008,0 8px 24px #0005;touch-action:none;user-select:none}
+.stick-ring{position:absolute;inset:16px;border:1px dashed #c9c1ef55;border-radius:50%;pointer-events:none}
+.stick-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border:1px solid #e6dcffbb;border-radius:50%;background:linear-gradient(145deg,#bba8f0,#6655a7);box-shadow:0 4px 16px #0008,inset 0 2px 4px #ffffff55;pointer-events:none}
+@media(max-height:430px) and (orientation:landscape){.move{width:112px;height:112px}.stick{width:104px;height:104px}.stick-ring{inset:13px}.stick-knob{width:44px;height:44px}}
