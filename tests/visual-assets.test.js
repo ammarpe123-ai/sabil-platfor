@@ -11,12 +11,12 @@ test("illustrated panorama layers are wired into the game renderer", () => {
   for (const asset of ["sky-panorama.svg", "temple-panorama.svg", "ruins-foreground.svg"]) {
     assert.ok(game.includes(asset), "missing renderer reference: " + asset);
     const svg = read(path.join("assets", asset));
-    assert.match(svg, /^<svg\\b/);
+    assert.ok(svg.startsWith("<svg"), "invalid SVG opening tag: " + asset);
     assert.match(svg, /viewBox="0 0 3520 540"/);
-    assert.match(svg, /<\\/svg>\\s*$/);
+    assert.ok(svg.trimEnd().endsWith("</svg>"), "invalid SVG closing tag: " + asset);
   }
-  assert.match(game, /function drawArtLayers\\(/);
-  assert.match(game, /sceneOpacity/);
+  assert.ok(game.includes("function drawArtLayers("));
+  assert.ok(game.includes("sceneOpacity"));
 });
 
 test("service worker pre-caches all illustrated panorama assets", () => {
