@@ -1,0 +1,61 @@
+name: Import Sabil source archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: "ZIP file path in repository"
+        required: true
+        default: "sabil-v0.8.0-rc.3-stage11.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development
+        uses: actions/checkout@v4
+        with:
+          ref: development
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify and extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="${{ inputs.archive }}"
+          test -f "$ARCHIVE"
+          python - "$ARCHIVE" <<'PY'
+          import sys, zipfile
+          p=sys.argv[1]
+          with zipfile.ZipFile(p) as z:
+              bad=z.testzip()
+              if bad: raise SystemExit(f"Corrupt ZIP member: {bad}")
+              names=[n for n in z.namelist() if not n.endswith('/')]
+              if not names: raise SystemExit("Archive is empty")
+              for n in names:
+                  parts=n.replace('\\\\','/').split('/')
+                  if n.startswith('/') or '..' in parts:
+                      raise SystemExit(f"Unsafe archive path: {n}")
+              prefix='sabil-stage10/'
+              for info in z.infolist():
+                  if info.is_dir(): continue
+                  name=info.filename
+                  if not name.startswith(prefix): raise SystemExit(f"Unexpected root: {name}")
+                  rel=name[len(prefix):]
+                  if not rel: continue
+                  import os
+                  os.makedirs(os.path.dirname(rel) or '.',exist_ok=True)
+                  with z.open(info) as src, open(rel,'wb') as dst:
+                      dst.write(src.read())
+          PY
+      - name: Remove uploaded archive and commit source
+        run: |
+          rm -f "${{ inputs.archive }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "No source changes to import"; exit 1; }
+          git commit -m "Import Sabil 0.8.0-rc.3 source archive"
+          git push origin development
