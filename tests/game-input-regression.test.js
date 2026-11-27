@@ -60,3 +60,5 @@ test("Phaser 4 benchmark JavaScript parses and keeps production game files untou
 const artJs=fs.readFileSync(path.join(__dirname,"..","phaser4-lab.js"),"utf8");
 test("Phaser 4 scene preloads dedicated original art assets for hero, guardian, sword and temple",()=>{for(const asset of ["temple-sky.svg","temple-ruins.svg","temple-floor.svg","hero-shadowblade.svg","guardian-warden.svg","hero-sword.svg"])assert.ok(fs.existsSync(path.join(__dirname,"..","assets",asset)));for(const key of ["sky-art","ruins-art","floor-art","hero-art","guardian-art","hero-sword"])assert.ok(artJs.includes('"'+key+'"'));});
 test("Phaser 4 art layers use parallax and illustrated character assets",()=>{assert.match(artJs,/setScrollFactor\(\.08\)/);assert.match(artJs,/setScrollFactor\(\.32\)/);assert.match(artJs,/setDisplaySize\(142,178\)/);assert.match(artJs,/setDisplaySize\(130,165\)/);});
+
+test("Phaser 4 art-enhanced scene JavaScript parses cleanly",()=>{const vm=require("node:vm");new vm.Script(artJs,{filename:"phaser4-lab.js"});});
