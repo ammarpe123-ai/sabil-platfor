@@ -27,3 +27,5 @@ test("service worker pre-caches all illustrated panorama assets", () => {
 });
 
 test("biome weather particles are included in the live render pass",()=>{const game=read("game.js");assert.ok(game.includes("function weatherPass(t)"));assert.match(game,/atmosphere\(t\);weatherPass\(t\);ground\(\)/);});
+
+test("weather pass includes layered biome haze and additional particles",()=>{const game=read("game.js");assert.match(game,/for\(let i=0;i<46;i\+\+\)/);assert.match(game,/const haze=ctx\.createLinearGradient/);assert.match(game,/G-190/)});
