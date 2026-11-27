@@ -42,3 +42,9 @@ test("boot diagnostics are installed before blocking game scripts and capture sy
 test("mobile boot timeout allows slower devices and reports the last completed startup stage",()=>{const html=fs.readFileSync(path.join(__dirname,"..","play.html"),"utf8");assert.match(html,/12000/);assert.match(html,/آخرین مرحله/);assert.match(html,/20261128s/);});
 
 test("browser game scripts are syntactically valid JavaScript before deployment",()=>{const vm=require("node:vm");new vm.Script(core,{filename:"game-core.js"});try{new vm.Script(game,{filename:"game.js"})}catch(error){assert.fail(error.stack)}});
+
+const labHtml=fs.readFileSync(path.join(__dirname,"..","phaser-lab.html"),"utf8"),labJs=fs.readFileSync(path.join(__dirname,"..","phaser-lab.js"),"utf8");
+test("Phaser combat prototype is isolated from the production game and pins its engine version",()=>{assert.match(labHtml,/phaser@3\.90\.0/);assert.match(labHtml,/phaser-lab\.js/);assert.match(labHtml,/play\.html/);assert.doesNotMatch(labHtml,/game\.js\?/);});
+test("Phaser prototype requests WebGL and has mobile-fit scaling plus graceful CDN failure",()=>{assert.match(labJs,/type:Phaser\.WEBGL/);assert.match(labJs,/Phaser\.Scale\.FIT/);assert.match(labHtml,/onerror=/);});
+test("combat prototype has four distinct articulated attack patterns and touch controls",()=>{assert.match(labJs,/const patterns=\[/);assert.match(labJs,/a:-118/);assert.match(labJs,/a:82/);assert.match(labJs,/a:-168/);assert.match(labJs,/a:-15/);assert.match(labJs,/data-control="attack"/);assert.match(labJs,/data-control="heavy"/);});
+test("Phaser prototype JavaScript parses cleanly",()=>{const vm=require("node:vm");new vm.Script(labJs,{filename:"phaser-lab.js"});});

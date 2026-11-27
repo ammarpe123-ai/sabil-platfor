@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080914">
+<title>آزمایشگاه موتور جدید | سبیل</title>
+<link rel="stylesheet" href="phaser-lab.css?v=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+</head>
+<body>
+<main id="lab">
+  <div id="phaser-stage" aria-label="نمونه آزمایشی موتور جدید بازی"></div>
+  <header class="topbar"><a href="./play.html">بازگشت به نسخه فعلی</a><span>سبیل / آزمایشگاه موتور جدید</span><b>PROTOTYPE 01</b></header>
+  <section class="intro" id="intro">
+    <small>PHASER 3 · WEBGL EXPERIMENT</small>
+    <h1>معبد سایه‌ها؛ بازطراحی مبارزه</h1>
+    <p>این نمونه مستقل است؛ نسخهٔ اصلی بازی دست‌نخورده باقی مانده. حرکت کن و چهار ضربهٔ متفاوت را امتحان کن.</p>
+    <button id="dismiss-intro">شروع آزمایش</button>
+  </section>
+  <div class="controls" aria-label="کنترل لمسی">
+    <div class="move"><button data-control="left">←</button><button data-control="right">→</button></div>
+    <div class="actions"><button data-control="jump">پرش</button><button data-control="attack">ضربه</button><button data-control="heavy">سنگین</button></div>
+  </div>
+  <footer><span id="engine-status">در انتظار موتور گرافیکی…</span><span>حرکت: ← → · پرش: Space · ضربه: J · سنگین: K</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" onerror="document.getElementById('engine-status').textContent='بارگذاری موتور ناموفق بود؛ اتصال CDN را بررسی کن.'"></script>
+<script src="phaser-lab.js?v=1"></script>
+</body>
+</html>
