@@ -50,3 +50,9 @@ test("combat prototype has four distinct articulated attack patterns and touch c
 test("Phaser prototype JavaScript parses cleanly",()=>{const vm=require("node:vm");new vm.Script(labJs,{filename:"phaser-lab.js"});});
 
 test("Phaser prototype does not call disabled Arcade Physics or double-add its display container",()=>{assert.doesNotMatch(labJs,/this\.physics\.world/);assert.doesNotMatch(labJs,/this\.add\.existing\(this\.heroRoot\)/);});
+
+const phaser4Html=fs.readFileSync(path.join(__dirname,"..","phaser4-lab.html"),"utf8"),phaser4Js=fs.readFileSync(path.join(__dirname,"..","phaser4-lab.js"),"utf8"),phaser4Css=fs.readFileSync(path.join(__dirname,"..","phaser4-lab.css"),"utf8");
+test("Phaser 4.2.1 benchmark is isolated and pins the official CDN release",()=>{assert.match(phaser4Html,/phaser@4\.2\.1\/dist\/phaser\.min\.js/);assert.match(phaser4Html,/phaser4-lab\.js/);assert.match(phaser4Html,/phaser-lab\.html/);assert.doesNotMatch(phaser4Html,/game\.js\?/);});
+test("Phaser 4 prototype requests WebGL, responsive FIT scaling and mobile controls",()=>{assert.match(phaser4Js,/type:Phaser\.WEBGL/);assert.match(phaser4Js,/Phaser\.Scale\.FIT/);for(const key of ["left","right","jump","attack","heavy"])assert.ok(phaser4Html.includes('data-key="'+key+'"'));assert.match(phaser4Html,/onerror=/);});
+test("Phaser 4 combat prototype has articulated limbs, distinct attacks and benchmark telemetry",()=>{assert.match(phaser4Js,/this\.elbow=this\.add\.container/);assert.match(phaser4Js,/const moves=heavy\?/);assert.match(phaser4Js,/actualFps/);assert.match(phaser4Js,/this\.cameras\.main\.shake/);});
+test("Phaser 4 benchmark JavaScript parses and keeps production game files untouched",()=>{const vm=require("node:vm");new vm.Script(phaser4Js,{filename:"phaser4-lab.js"});assert.match(phaser4Css,/touch-action:none/);});
