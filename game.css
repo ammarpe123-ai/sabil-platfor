@@ -16,3 +16,18 @@
 
 .touch .move{direction:ltr;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:auto;height:auto;min-width:128px}.touch .move button{width:62px;height:62px;min-width:62px;min-height:62px;border-radius:17px;background:#25304abf;border:1px solid #d5c6ff88}.touch .move button:first-child{order:0}.touch .move button:last-child{order:1}.touch .move .stick{display:none}
 @media(max-height:430px) and (orientation:landscape){.touch .move button{width:54px;height:54px;min-width:54px;min-height:54px}}
+
+/* Cinematic finish: restrained glass, depth and readable touch feedback. */
+.vignette{background:radial-gradient(ellipse at 50% 45%,transparent 42%,#03061055 78%,#030610c9 120%),linear-gradient(180deg,#05071166 0%,transparent 22%,transparent 72%,#05071177 100%)}
+.hud{border-color:#cfc0ff38;background:linear-gradient(110deg,#090d1bdc,#171329c9);box-shadow:0 10px 35px #02040b66,inset 0 1px #ffffff12}
+.back,.hud-btn{background:linear-gradient(145deg,#ffffff15,#ffffff06);box-shadow:inset 0 1px #ffffff12}
+.progress{height:6px;background:#ffffff1a;box-shadow:inset 0 1px 3px #0008}
+.progress i{background:linear-gradient(90deg,#75e0df,#a89aff,#e0c4ff);box-shadow:0 0 12px #9f8bff99}
+.panel{border-color:#c8b6ff66;background:linear-gradient(145deg,#24213fee,#101526f2);box-shadow:0 25px 90px #000b,0 0 45px #9175e522,inset 0 1px #ffffff20}
+.symbol{background:linear-gradient(145deg,#d9ceff,#8264d5 65%,#4c438f);box-shadow:0 10px 35px #9d7aff55,inset 0 2px 6px #ffffff66}
+.start{box-shadow:0 8px 24px #8f6ce655,inset 0 1px #ffffff55}
+.toast{border-color:#c8baff55;background:linear-gradient(100deg,#111a2bea,#241b39ed);box-shadow:0 8px 25px #0008}
+.touch button{box-shadow:0 8px 20px #0006,inset 0 1px #ffffff30;backdrop-filter:blur(8px)}
+.touch button:active,.touch button.pressed{box-shadow:0 0 22px #a88cff66,inset 0 2px 8px #0005}
+.boss-hud{box-shadow:0 8px 30px #0008,inset 0 1px #ffffff18}
+.boss-track i{box-shadow:0 0 14px #ff718d88}
