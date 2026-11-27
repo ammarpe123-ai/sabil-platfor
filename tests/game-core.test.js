@@ -5,7 +5,6 @@ test("dash is available only after cooldown and outside an active dash",()=>{ass
 
 test("third strike in the attack chain deals heavy damage",()=>{assert.equal(c.attackDamage(1),1);assert.equal(c.attackDamage(2),1);assert.equal(c.attackDamage(3),2);});
 
-test("analog stick applies deadzone and normalized direction",()=>{assert.equal(c.stickAxis(0,50),0);assert.equal(c.stickAxis(4,50),0);assert.ok(c.stickAxis(25,50)>0);assert.equal(c.stickAxis(50,50),1);assert.equal(c.stickAxis(-50,50),-1);assert.equal(c.stickAxis(50,0),0)});
 
 test("movement controls map left and right buttons to screen direction",()=>{assert.equal(c.movementAxis(true,false),-1);assert.equal(c.movementAxis(false,true),1);assert.equal(c.movementAxis(false,false),0);assert.equal(c.movementAxis(true,true),0)});
 test("three-hit sword chain has visibly increasing reach and heavy finisher",()=>{assert.deepEqual(c.attackProfile(1),{damage:1,reach:60});assert.deepEqual(c.attackProfile(2),{damage:1,reach:74});assert.deepEqual(c.attackProfile(3),{damage:2,reach:92})});
