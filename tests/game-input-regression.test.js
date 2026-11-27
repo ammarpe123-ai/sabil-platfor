@@ -46,7 +46,7 @@ test("browser game scripts are syntactically valid JavaScript before deployment"
 const labHtml=fs.readFileSync(path.join(__dirname,"..","phaser-lab.html"),"utf8"),labJs=fs.readFileSync(path.join(__dirname,"..","phaser-lab.js"),"utf8");
 test("Phaser combat prototype is isolated from the production game and pins its engine version",()=>{assert.match(labHtml,/phaser@3\.90\.0/);assert.match(labHtml,/phaser-lab\.js/);assert.match(labHtml,/play\.html/);assert.doesNotMatch(labHtml,/game\.js\?/);});
 test("Phaser prototype requests WebGL and has mobile-fit scaling plus graceful CDN failure",()=>{assert.match(labJs,/type:Phaser\.WEBGL/);assert.match(labJs,/Phaser\.Scale\.FIT/);assert.match(labHtml,/onerror=/);});
-test("combat prototype has four distinct articulated attack patterns and touch controls",()=>{assert.match(labJs,/const patterns=\[/);assert.match(labJs,/a:-118/);assert.match(labJs,/a:82/);assert.match(labJs,/a:-168/);assert.match(labJs,/a:-15/);assert.match(labJs,/data-control="attack"/);assert.match(labJs,/data-control="heavy"/);});
+test("combat prototype has four distinct articulated attack patterns and touch controls",()=>{assert.match(labJs,/const patterns=\[/);assert.match(labJs,/a:-118/);assert.match(labJs,/a:82/);assert.match(labJs,/a:-168/);assert.match(labJs,/a:-15/);assert.match(labHtml,/data-control="attack"/);assert.match(labHtml,/data-control="heavy"/);});
 test("Phaser prototype JavaScript parses cleanly",()=>{const vm=require("node:vm");new vm.Script(labJs,{filename:"phaser-lab.js"});});
 
 test("Phaser prototype does not call disabled Arcade Physics or double-add its display container",()=>{assert.doesNotMatch(labJs,/this\.physics\.world/);assert.doesNotMatch(labJs,/this\.add\.existing\(this\.heroRoot\)/);});
