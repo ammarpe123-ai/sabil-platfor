@@ -86,3 +86,10 @@ test("service worker app shell includes production Phaser files and the original
 
 test("legacy play-phaser4 URL forwards to the canonical production route",()=>{const alias=fs.readFileSync(path.join(__dirname,"..","play-phaser4.html"),"utf8");assert.match(alias,/location\.replace\("play\.html"/);});
 test("classic game remains available as a separate fallback page",()=>{const classic=fs.readFileSync(path.join(__dirname,"..","play-classic.html"),"utf8");assert.match(classic,/game\.js\?v=20261128s/);assert.match(classic,/__SABIL_GAME_READY/);});
+
+const p4html=fs.readFileSync(path.join(__dirname,"..","play.html"),"utf8"),p4js=fs.readFileSync(path.join(__dirname,"..","game-phaser4.js"),"utf8"),p4css=fs.readFileSync(path.join(__dirname,"..","game-phaser4.css"),"utf8"),p4sw=fs.readFileSync(path.join(__dirname,"..","sw.js"),"utf8");
+test("production Phaser 4 loads the independently tested movement and combat systems before the scene",()=>{assert.ok(p4html.indexOf("game-phaser4-systems.js")<p4html.indexOf("game-phaser4.js"));assert.match(p4js,/Systems\.stepMotion/);assert.match(p4js,/Systems\.stepCombat/);});
+test("Phaser 4 production combat uses real directional hitboxes and six distinct combo profiles",()=>{assert.match(p4js,/Systems\.startAttack\(this\.combat,heavy\)/);assert.match(p4js,/Systems\.attackBox/);assert.match(p4js,/Systems\.intersects/);assert.match(p4js,/moves=\[\[-95,60\],\[45,-110\],\[-155,70\],\[-15,-20\],\[135,-65\],\[-175,5\]\]/);});
+test("Phaser 4 production scene applies a deterministic four-stage day-night overlay",()=>{assert.match(p4js,/Systems\.phaseAt\(this\.motionClock,180\)/);assert.match(p4js,/dayOverlay\.setFillStyle/);});
+test("Phaser 4 canvas preserves its engine-managed aspect ratio instead of forcing a stretched viewport",()=>{assert.doesNotMatch(p4css,/#stage4 canvas\{[^}]*width:100%;height:100%/);assert.match(p4css,/#stage4 canvas\{[^}]*max-width:100%;max-height:100%/);});
+test("service worker pre-caches the new production combat systems module",()=>{assert.match(p4sw,/\.\/game-phaser4-systems\.js/);});
