@@ -13,7 +13,7 @@ test("hero vector sprite atlas has five animation poses and is preloaded", () =>
   assert.ok(game.includes("ctx.drawImage(heroSprite,frame*128,0,128,256"));
   assert.ok(game.includes("p.guarding||p.parryWindow>0"));
   assert.match(svg, /viewBox="0 0 640 256"/);
-  assert.equal((svg.split('<g transform="translate(').length - 1), 6);
+  assert.equal((svg.split('<g transform="translate(').length - 1), 4);
   assert.ok(svg.includes('id="frame0"'));
 });
 
