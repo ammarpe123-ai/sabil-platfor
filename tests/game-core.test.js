@@ -2,3 +2,5 @@ const test=require("node:test"),assert=require("node:assert/strict"),c=require("
 test("boss advances through three health phases",()=>{assert.equal(c.bossPhase(9,9),1);assert.equal(c.bossPhase(6,9),2);assert.equal(c.bossPhase(3,9),3);assert.equal(c.bossPhase(0,0),3)});
 
 test("dash is available only after cooldown and outside an active dash",()=>{assert.equal(c.dashAvailable(0,false),true);assert.equal(c.dashAvailable(0.1,false),false);assert.equal(c.dashAvailable(0,true),false);});
+
+test("third strike in the attack chain deals heavy damage",()=>{assert.equal(c.attackDamage(1),1);assert.equal(c.attackDamage(2),1);assert.equal(c.attackDamage(3),2);});
