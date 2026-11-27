@@ -31,3 +31,5 @@
 .touch button:active,.touch button.pressed{box-shadow:0 0 22px #a88cff66,inset 0 2px 8px #0005}
 .boss-hud{box-shadow:0 8px 30px #0008,inset 0 1px #ffffff18}
 .boss-track i{box-shadow:0 0 14px #ff718d88}
+
+.touch .guard{width:49px;height:49px;min-width:49px;min-height:49px;border-radius:50%;background:#3b6d78c9;border-color:#a8e9e8aa;font-size:23px;color:#dffcff}.touch .guard.pressed{background:#b0e7e5aa;box-shadow:0 0 26px #8ce8e8aa}@media(max-height:430px) and (orientation:landscape){.touch .guard{width:45px;height:45px;min-width:45px;min-height:45px}}

@@ -15,3 +15,9 @@ test("combat has a four-step sword combo with a distinct heavy finisher",()=>{as
 test("ranged enemy shots lead the player's movement",()=>{assert.match(game,/p\.vx\*lead/);assert.match(game,/type==="arrow"\?\.24/);});
 test("night sky uses stronger darkness and stars are restricted to night and dusk",()=>{assert.match(game,/#07102a88/);assert.match(game,/phase===0\|\|phase===3/);});
 test("render loop uses bounded fixed simulation steps",()=>{assert.match(game,/const step=1\/60/);assert.match(game,/steps<4/);});
+
+test("guard, parry and charge are wired to keyboard and touch",()=>{assert.match(game,/function guardStart\(\)/);assert.match(game,/function guardEnd\(\)/);assert.match(game,/KeyI/);assert.match(game,/k==="guard"/);assert.match(game,/function releaseAttack\(\)/);assert.match(game,/C\.chargeReady\(p\.chargeTime\)/)});
+test("perfect dodge creates a counter and short slow motion",()=>{assert.match(game,/function perfectDodge\(\)/);assert.match(game,/p\.counterReady=true/);assert.match(game,/slowMo=\.42/);assert.match(game,/p\.dodgeWindow=\.19/)});
+test("incoming melee and projectiles can be blocked or parried",()=>{assert.match(game,/C\.guardOutcome/);assert.match(game,/hurt\(false,"projectile"/);assert.match(game,/hurt\(false,"melee"/);assert.match(game,/e\.stun=Math\.max/)});
+test("aerial attacks bounce the player into follow-up attacks",()=>{assert.match(game,/p\.airAttack/);assert.match(game,/C\.airBounce/);assert.match(game,/attackProfile\(activeChain\)/)});
+test("touch controller exposes a dedicated guard control",()=>{const html=fs.readFileSync(path.join(__dirname,"..","play.html"),"utf8");assert.match(html,/data-control="guard"/);assert.match(html,/guardValue/)});
