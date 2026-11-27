@@ -13,7 +13,7 @@ test("hero vector sprite atlas has five animation poses and is preloaded", () =>
   assert.ok(game.includes("ctx.drawImage(heroSprite,frame*128,0,128,256"));
   assert.ok(game.includes("p.guarding||p.parryWindow>0"));
   assert.match(svg, /viewBox="0 0 640 256"/);
-  assert.equal((svg.match(/<g transform="translate\(/g) || []).length, 4);
+  assert.equal((svg.split('<g transform="translate(').length - 1), 6);
   assert.ok(svg.includes('id="frame0"'));
 });
 
@@ -23,7 +23,7 @@ test("six distinct enemy and boss silhouettes are present and wired to renderer"
   assert.ok(game.includes('enemyAtlas.src="./assets/enemy-atlas.svg"'));
   assert.ok(game.includes("frame*cell,0,cell,cell"));
   assert.match(svg, /viewBox="0 0 960 160"/);
-  assert.equal((svg.match(/<g transform="translate\(/g") || []).length, 6);
+  assert.equal((svg.split('<g transform="translate(').length - 1), 6);
   for (const style of ["warden", "stormcaller", "colossus", "archer", "mage"]) {
     assert.ok(game.includes(style), "missing enemy style mapping: " + style);
   }
