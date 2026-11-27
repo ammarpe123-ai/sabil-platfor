@@ -30,3 +30,12 @@ test("six distinct enemy and boss silhouettes are present and wired to renderer"
   assert.ok(game.includes("if(wind){"));
   assert.ok(game.includes("hpRatio"));
 });
+
+test("enemy rendering has phase-aware boss sigils and role-specific attack telegraphs", () => {
+  const game = read("game.js");
+  assert.ok(game.includes("const phase=boss?C.bossPhase(e.hp,e.maxHp):0"));
+  assert.ok(game.includes("Phase energy rises as the boss loses health."));
+  assert.ok(game.includes('e.type==="archer"&&!boss'));
+  assert.ok(game.includes('e.type==="mage"&&!boss'));
+  assert.ok(game.includes("Math.cos(e.aim)<0"));
+});

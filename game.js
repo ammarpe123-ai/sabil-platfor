@@ -3,51 +3,79 @@ enemyAtlas.decoding="async";
 enemyAtlas.src="./assets/enemy-atlas.svg";
 function drawEnemy(e,t){
  if(!e.alive)return;
- const boss=!!e.boss;
- const x=e.x-camera;
- const style=boss?e.bossStyle:"";
+ const boss=!!e.boss,x=e.x-camera,style=boss?e.bossStyle:"";
  const frame=boss?(style==="stormcaller"?4:style==="colossus"?5:3):(e.type==="archer"?1:e.type==="mage"?2:0);
- const cell=160;
- const h=boss?126:82,w=boss?104:62;
- const groundY=boss?G:G;
- const bob=Math.sin(t*(boss?.0038:.006)+e.phase)*(boss?2.8:2.1);
- const wind=e.windup>0;
- const hurt=e.hitFlash>0;
+ const cell=160,h=boss?126:82,w=boss?104:62;
+ const wind=e.windup>0,hurt=e.hitFlash>0;
  const hpRatio=e.maxHp>0?Math.max(0,Math.min(1,e.hp/e.maxHp)):0;
+ const phase=boss?C.bossPhase(e.hp,e.maxHp):0;
+ const palette=style==="stormcaller"?"#b99aff":style==="colossus"?"#ff986e":e.type==="mage"?"#b68cff":e.type==="archer"?"#b6e59b":"#a99be0";
+ const bob=Math.sin(e.phase*(boss?2.3:3.1))*(boss?2.7:1.9);
+ const stride=Math.sin(e.phase*5.2);
+ const facing=e.aim!==undefined?Math.cos(e.aim)<0:-1;
+ // Ground shadow and boss arena sigil.
+ ctx.save();ctx.globalAlpha=.22;ctx.fillStyle="#02040c";ctx.beginPath();ctx.ellipse(x+(boss?42:18),G-2,boss?58:29,boss?9:5,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ if(boss){
+  const pulse=.5+.5*Math.sin(t*.004+e.phase);
+  ctx.save();ctx.translate(x+42,G-3);ctx.globalAlpha=.13+phase*.025;
+  ctx.strokeStyle=palette;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,58+pulse*5,12+pulse*2,0,0,Math.PI*2);ctx.stroke();
+  ctx.rotate(t*.00022*(style==="colossus"?-1:1));
+  for(let i=0;i<8;i++){const ang=i*Math.PI/4;ctx.beginPath();ctx.moveTo(Math.cos(ang)*37,Math.sin(ang)*8);ctx.lineTo(Math.cos(ang)*51,Math.sin(ang)*10);ctx.stroke()}
+  ctx.restore();
+  // Phase energy rises as the boss loses health.
+  if(phase>=2){
+   ctx.save();ctx.globalAlpha=.12+.08*pulse;ctx.strokeStyle=palette;ctx.lineWidth=2;
+   ctx.beginPath();ctx.ellipse(x+42,G-66,42+pulse*7,61+pulse*5,0,0,Math.PI*2);ctx.stroke();
+   if(phase===3){ctx.globalAlpha=.18+pulse*.12;ctx.fillStyle=palette;ctx.beginPath();ctx.arc(x+42,G-68,24+pulse*8,0,Math.PI*2);ctx.fill()}
+   ctx.restore();
+  }
+ }else if(e.type==="mage"){
+  const pulse=.5+.5*Math.sin(t*.006+e.phase);
+  ctx.save();ctx.globalAlpha=.18+pulse*.12;ctx.fillStyle=palette;ctx.shadowBlur=18;ctx.shadowColor=palette;
+  ctx.beginPath();ctx.arc(x+18,G-45,17+pulse*5,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
  ctx.save();
- ctx.translate(x+(boss?42:18),groundY+bob);
- if(e.aim!==undefined&&Math.abs(e.aim)>.01)ctx.scale(e.aim<0?-1:1,1);
- const lean=wind?(boss?-.075:-.12):hurt?.045:Math.sin(e.phase*1.7)*.018;
+ ctx.translate(x+(boss?42:18),G+bob);
+ if(e.aim!==undefined)ctx.scale(facing<0?-1:1,1);
+ const lean=wind?(boss?-.075:-.12):hurt?.045:stride*.012;
  ctx.rotate(lean);
  if(enemyAtlas.complete&&enemyAtlas.naturalWidth){
-  ctx.shadowBlur=wind?30:boss?22:14;
-  ctx.shadowColor=wind?"#ff7189":style==="stormcaller"?"#b99aff":style==="colossus"?"#ff986e":e.type==="mage"?"#b68cff":e.type==="archer"?"#b6e59b":"#a99be0";
+  ctx.shadowBlur=wind?30:boss?22:14;ctx.shadowColor=wind?"#ff7189":palette;
   if(hurt)ctx.globalAlpha=.72+.28*Math.sin(t*.06);
   ctx.drawImage(enemyAtlas,frame*cell,0,cell,cell,-w/2,-h,w,h);
  }else{
   ctx.fillStyle="#39304f";ctx.beginPath();ctx.roundRect(-w*.32,-h*.8,w*.64,h*.8,12);ctx.fill();
  }
- ctx.globalAlpha=1;
- ctx.shadowBlur=0;
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ // Distinct attack telegraphs: a blade sweep, an arrow lane, or a charged spell.
  if(wind){
   const pulse=.5+.5*Math.sin(t*.025);
-  ctx.strokeStyle=boss?"#ff7189":"#ffd08a";ctx.lineWidth=boss?3:2;
-  ctx.globalAlpha=.5+pulse*.45;ctx.beginPath();ctx.ellipse(0,-h*.43,w*.66+pulse*5,h*.53+pulse*3,0,-Math.PI*.83,Math.PI*.83);ctx.stroke();
+  ctx.lineWidth=boss?3:2;ctx.strokeStyle=boss?"#ff7189":e.type==="mage"?"#c5a0ff":e.type==="archer"?"#c7e9a8":"#ffd08a";
+  ctx.globalAlpha=.45+pulse*.48;
+  if(e.type==="archer"&&!boss){
+   ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(12,-h*.48);ctx.lineTo(112,-h*.48);ctx.stroke();ctx.setLineDash([]);
+  }else if(e.type==="mage"&&!boss){
+   ctx.beginPath();ctx.arc(0,-h*.48,17+pulse*5,0,Math.PI*2);ctx.stroke();
+   for(let i=0;i<4;i++){const ang=t*.004+i*Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(ang)*25,-h*.48+Math.sin(ang)*25,2.5,0,Math.PI*2);ctx.stroke()}
+  }else{
+   ctx.beginPath();ctx.ellipse(0,-h*.43,w*.66+pulse*5,h*.53+pulse*3,0,-Math.PI*.83,Math.PI*.83);ctx.stroke();
+  }
   ctx.globalAlpha=1;
  }
+ // Small footfall glints make the enemy feel grounded without adding particles.
+ if(!boss&&Math.abs(stride)>.88){
+  ctx.globalAlpha=.22;ctx.fillStyle=palette;ctx.beginPath();ctx.ellipse(-10+stride*7,-2,4,1.5,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ }
  ctx.restore();
- // Compact health bars are only shown after damage or during a boss encounter.
  if(boss||hpRatio<1){
   const bw=boss?92:42,by=boss?G-143:e.y-14;
-  ctx.save();ctx.globalAlpha=boss?1:.9;
-  ctx.fillStyle="#080914dd";ctx.fillRect(x+(boss?-4:0),by,bw,5);
+  ctx.save();ctx.globalAlpha=boss?1:.9;ctx.fillStyle="#080914dd";ctx.fillRect(x+(boss?-4:0),by,bw,5);
   const grad=ctx.createLinearGradient(x,by,x+bw,by);
-  grad.addColorStop(0,hurt?"#fff0ee":boss?"#ff7189":"#d4a0ff");
-  grad.addColorStop(1,boss?"#ffb16e":"#8ce8e2");
+  grad.addColorStop(0,hurt?"#fff0ee":boss?"#ff7189":"#d4a0ff");grad.addColorStop(1,boss?"#ffb16e":"#8ce8e2");
   ctx.fillStyle=grad;ctx.fillRect(x+(boss?-4:0),by,(bw-1)*hpRatio,3);
-  if(boss){
-   ctx.fillStyle="#f3d9ff";ctx.font="9px sans-serif";ctx.textAlign="center";
-   ctx.fillText(style==="stormcaller"?"فرمانروای توفان":style==="colossus"?"غول خاکستر":"نگهبان کهن",x+42,by-5);
+  if(boss){ctx.fillStyle="#f3d9ff";ctx.font="9px sans-serif";ctx.textAlign="center";
+   const name=style==="stormcaller"?"فرمانروای توفان":style==="colossus"?"غول خاکستر":"نگهبان کهن";
+   ctx.fillText(name+" · فاز "+phase,x+42,by-5);
   }
   ctx.restore();
  }
