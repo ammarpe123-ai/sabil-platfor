@@ -63,4 +63,4 @@ test("Phaser 4 art layers use parallax and illustrated character assets",()=>{as
 
 test("Phaser 4 art-enhanced scene JavaScript parses cleanly",()=>{const vm=require("node:vm");new vm.Script(artJs,{filename:"phaser4-lab.js"});});
 
-test("Phaser 4 combat resolves sword hits by range and facing and tracks hero and guardian health",()=>{assert.match(phaser4Js,/updateCombat\\(dt\\)/);assert.match(phaser4Js,/this\\.enemyHp=Math\\.max\\(0,this\\.enemyHp-/);assert.match(phaser4Js,/this\\.heroHp=Math\\.max\\(0,this\\.heroHp-12\\)/);assert.match(phaser4Js,/this\\.enemyWindup=\\.58/);assert.match(phaser4Js,/drawHud\\(\\)/);});
+test("Phaser 4 combat resolves sword hits by range and facing and tracks hero and guardian health",()=>{assert.ok(phaser4Js.includes("updateCombat(dt)"));assert.ok(phaser4Js.includes("this.enemyHp=Math.max(0,this.enemyHp-this.pendingDamage)"));assert.ok(phaser4Js.includes("this.heroHp=Math.max(0,this.heroHp-12)"));assert.ok(phaser4Js.includes("this.enemyWindup=.58"));assert.ok(phaser4Js.includes("drawHud()"));});
