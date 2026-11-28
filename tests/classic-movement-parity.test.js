@@ -53,7 +53,7 @@ test("classic movement does not add an extra mid-air jump",()=>{
   const initial=s.vy;
   Systems.stepMotion(s,{axis:0,jumpPressed:true,jumpHeld:true},1/60);
   assert.ok(s.vy>initial);
-  assert.equal(s.airJumps,0);
+  assert.equal("airJumps" in s,false);
 });
 
 test("remaster wires guard slowdown into the shared classic movement simulation",()=>{
