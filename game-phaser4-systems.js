@@ -50,6 +50,6 @@ function chargeReady(seconds){return seconds>=.42;}
 function guardOutcome(guarding,parryWindow,guardMeter,kind="melee"){if(!guarding||guardMeter<=0)return"hit";if(parryWindow>0)return"parry";return"block";}
 function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"&&hero.y<groundY-25)return false;return Math.hypot(projectile.x-(hero.x+17),projectile.y-(hero.y-28))<radius;}
 function phaseAt(seconds,cycle=180){const t=((seconds%cycle)+cycle)%cycle,part=t/cycle;return{phase:Math.floor(part*4),progress:(part*4)%1,night:part<.25||part>=.75};}
-const api=Object.freeze({clamp,approach,createMotionState,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome});
+const api=Object.freeze({clamp,approach,createMotionState,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome,projectileHitsHero});
 const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserSystems=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
