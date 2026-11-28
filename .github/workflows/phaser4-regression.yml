@@ -20,3 +20,4 @@ jobs:
       - run: node --check game-phaser4-world.js
       - run: node --check game-phaser4-ragdoll.js
       - run: node --check game-phaser4-ragdoll-render.js
+      - run: node --check game-phaser4-audio.js
