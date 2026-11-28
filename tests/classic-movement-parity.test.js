@@ -38,7 +38,7 @@ test("classic jump uses -670 velocity and release cuts upward speed by 52 percen
 });
 
 test("classic dash preserves gravity while using classic speed, duration, cooldown and invulnerability",()=>{
-  const s=Systems.createMotionState();
+  const s=Systems.createMotionState();s.onGround=false;s.y=300;
   Systems.stepMotion(s,{axis:1,dashPressed:true,jumpHeld:false},1/60);
   assert.equal(s.vx,690);
   assert.ok(s.dashTimer>0&&s.dashTimer<.19);
