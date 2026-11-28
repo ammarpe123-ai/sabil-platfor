@@ -20,7 +20,7 @@ function createSkin(scene,rig,weapon){
    for(const name of DRAW_ORDER){const part=p[name],sprite=sprites[name],size=SIZE[name];sprite.setVisible(true).setPosition(part.x,part.y).setAngle(part.angle*180/Math.PI).setDisplaySize(part.width*size[0],part.height*size[1]).setFlipX(f<0).setAlpha(a);}
    for(const name of ["upperArmLeft","upperArmRight","thighLeft","thighRight"]) {const e=segmentEnds(p[name]);drawJoint(g,e.x1,e.y1,3.8,PALETTE.edge);}
    for(const name of ["forearmLeft","forearmRight","shinLeft","shinRight"]) {const e=segmentEnds(p[name]);drawJoint(g,e.x1,e.y1,3.1,PALETTE.steel);}
-   const forearm=f>0?p.forearmRight:p.forearmLeft,hand=handAnchor(forearm);
+   const forearm=p.forearmRight,hand=handAnchor(forearm);
    if(weapon){weapon.setVisible?.(true);weapon.setAlpha?.(a);weapon.setPosition(hand.x+f*2,hand.y+3);weapon.setAngle(hand.angle*180/Math.PI);}
   },
   destroy(){if(destroyed)return;destroyed=true;graphics.destroy?.();for(const sprite of Object.values(sprites))sprite.destroy?.();}
