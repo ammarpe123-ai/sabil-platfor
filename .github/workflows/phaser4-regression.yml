@@ -18,3 +18,5 @@ jobs:
       - run: node --check game-phaser4.js
       - run: node --check game-phaser4-systems.js
       - run: node --check game-phaser4-world.js
+      - run: node --check game-phaser4-ragdoll.js
+      - run: node --check game-phaser4-ragdoll-render.js
