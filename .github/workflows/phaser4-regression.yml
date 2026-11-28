@@ -21,3 +21,8 @@ jobs:
       - run: node --check game-phaser4-ragdoll.js
       - run: node --check game-phaser4-ragdoll-render.js
       - run: node --check game-phaser4-audio.js
+      - run: node --check game.js
+      - run: node --check game-core.js
+      - run: node --check remaster-settings.js
+      - run: node --check sw.js
+      - run: node --check app.js
