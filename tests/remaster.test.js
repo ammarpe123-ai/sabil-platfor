@@ -28,3 +28,5 @@ test("Phaser builds three world-spanning mist planes with distinct camera parall
 test("legacy single-plane mist tweens are replaced by camera-aware depth mist",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.doesNotMatch(game,/for\(let i=0;i<12;i\+\+\).*const x=90\+i/);assert.match(game,/mistCount/);});
 
 test("depth mist animation uses a fixed baseline instead of accumulating vertical drift",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/baseY:sprite\.y/);assert.match(game,/m\.sprite\.y=m\.baseY\+Math\.sin\(this\.motionClock\*\.28\+m\.seed\)\*3\.2/);});
+
+test("mist render depths are interleaved between background planes and remain behind gameplay",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/setDepth\(-12\)/);assert.match(game,/setDepth\(-9\)/);assert.match(game,/setDepth\(-6\)/);assert.match(game,/setDepth\(-3\)/);assert.match(game,/depth:-10/);assert.match(game,/depth:-7/);assert.match(game,/depth:-4/);});
