@@ -10,7 +10,7 @@ function enemyProfile(type){return({melee:{range:78,cooldown:1.15,windup:.42,spe
 function updateEnemies(w,dt,hero){const attacks=[];dt=clamp(dt,0,.05);for(const e of w.enemies){if(!e.alive)continue;e.flash=Math.max(0,e.flash-dt);e.recovery=Math.max(0,(e.recovery||0)-dt);
  if(e.knockback){e.x=clamp(e.x+e.knockback*dt,e.minX,e.maxX);e.knockback*=Math.max(0,1-6.5*dt);if(Math.abs(e.knockback)<5)e.knockback=0;}
  if(e.stun>0){e.stun=Math.max(0,e.stun-dt);e.stagger=Math.max(0,(e.stagger||0)-dt*2);e.moveAmount=0;e.state="stagger";continue;}
- const startX=e.x,dx=hero.x-(e.x+e.w/2),dy=(hero.y-hero.h/2)-(e.y+e.h/2),dist=Math.hypot(dx,dy),dir=Math.sign(dx)||1;
+ e.vx=e.vx||0;const startX=e.x,dx=hero.x-(e.x+e.w/2),dy=(hero.y-hero.h/2)-(e.y+e.h/2),dist=Math.hypot(dx,dy),dir=Math.sign(dx)||1;
  e.aim=Math.atan2(dy,dx);e.phase+=dt*(e.type==="boss"?1.8:2.7);e.cooldown-=dt;
  const boss=e.type==="boss",phase=boss?bossPhase(e):1,pattern=boss?bossAttackProfile(e.bossStyle,phase):enemyProfile(e.type);
  if(boss)e.currentPhase=phase;
