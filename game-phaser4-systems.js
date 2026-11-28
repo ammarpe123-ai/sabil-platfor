@@ -40,7 +40,7 @@ function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
  s.jumpHeld=!!input.jumpHeld;
  const wasGrounded=s.onGround;s.x=clamp(s.x+s.vx*dt,world.minX,world.maxX);
  s.vy=Math.min(P.maxFallSpeed,s.vy+P.gravity*dt);s.y+=s.vy*dt;s.onGround=false;
- if(s.y>=world.groundY){const impact=s.vy;if(!wasGrounded&&impact>300)s.landImpact=Math.max(s.landImpact,Math.min(.85,impact/1120));s.y=world.groundY;s.vy=0;s.onGround=true;s.airJumps=1;s.coyote=P.coyoteTime;}
+ if(s.y>=world.groundY){const impact=s.vy;if(!wasGrounded&&impact>300)s.landImpact=Math.max(s.landImpact,Math.min(.85,impact/1120));s.y=world.groundY;s.vy=0;s.onGround=true;s.coyote=P.coyoteTime;}
  if(s.onGround&&Math.abs(s.vx)<8)s.vx=0;s.runCycle=(s.runCycle||0)+Math.abs(s.vx)*dt/46;return s;
 }
 function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1,elapsed:0,cancelDelay:0,cancelWindow:false,sequence:[],sequenceTimer:0,discoveredCombos:0};}
