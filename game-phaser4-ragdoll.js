@@ -29,7 +29,7 @@ const JOINTS=Object.freeze([
 const MOTOR_LIMITS=Object.freeze({stiffness:.105,damping:.026,maxTorque:.095});
 function resolveMotorTorque(currentAngle,targetAngle,angularVelocity=0,limits=MOTOR_LIMITS){if(!Number.isFinite(currentAngle)||!Number.isFinite(targetAngle)||!Number.isFinite(angularVelocity))return 0;const error=wrapAngle(targetAngle-currentAngle),value=error*limits.stiffness-angularVelocity*limits.damping;return clamp(value,-limits.maxTorque,limits.maxTorque);}
 function resolveRagdollPose({velocityX=0,runCycle=0,face=1,grounded=true,verticalSpeed=0,attacking=false,heavy=false,attackPhase=0,guarding=false,dodging=false,hurt=false,landing=0,limp=false}={}){
- const f=face<0?-1:1,speed=clamp((Number(velocityX)||0)/300,-1,1),moving=clamp(Math.abs(speed),0,1),gait=Math.sin((Number(runCycle)||0)*Math.PI*2)*moving,front=f>0?"Right":"Left",back=f>0?"Left":"Right",phase=clamp(Number(attackPhase)||0,0,1),crouch=clamp(Number(landing)||0,0,1);
+ const f=face<0?-1:1,speed=clamp((Number(velocityX)||0)/300,-1,1),moving=clamp(Math.abs(speed),0,1),gait=Math.sin((Number(runCycle)||0)*Math.PI*2)*moving,front="Right",back="Left",phase=clamp(Number(attackPhase)||0,0,1),crouch=clamp(Number(landing)||0,0,1);
  const p={pelvis:0,torso:-speed*.07,head:speed*.025,upperArmLeft:0,forearmLeft:0,upperArmRight:0,forearmRight:0,thighLeft:gait*.48,shinLeft:Math.max(0,-gait)*.68,thighRight:-gait*.48,shinRight:Math.max(0,gait)*.68};
  p[front==="Right"?"upperArmRight":"upperArmLeft"]=-f*(.08+Math.abs(gait)*.08);
  p[back==="Right"?"upperArmRight":"upperArmLeft"]=f*(.1+Math.abs(gait)*.08);
