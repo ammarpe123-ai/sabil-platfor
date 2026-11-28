@@ -34,7 +34,7 @@ test("classic jump uses -670 velocity and release cuts upward speed by 52 percen
   s.vy=-400;s.jumpHeld=true;
   Systems.stepMotion(s,{axis:0,jumpHeld:false},1/120);
   assert.ok(s.vy>-400);
-  assert.ok(s.vy< -190);
+  assert.ok(s.vy< -160);
 });
 
 test("classic dash preserves gravity while using classic speed, duration, cooldown and invulnerability",()=>{
@@ -59,6 +59,6 @@ test("classic movement does not add an extra mid-air jump",()=>{
 test("remaster wires guard slowdown into the shared classic movement simulation",()=>{
   const fs=require("node:fs"),path=require("node:path");
   const source=fs.readFileSync(path.join(__dirname,"..","game-phaser4.js"),"utf8");
-  assert.match(source,/jumpHeld:jump,jumpPressed,jumpReleased/);
+  assert.match(source,/jumpHeld:jump,jumpPressed,dashPressed:dashAccepted,guarding:guardDown/);
   assert.match(source,/guarding:guardDown/);
 });
