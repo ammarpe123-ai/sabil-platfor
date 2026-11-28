@@ -79,3 +79,6 @@ test("remaster DOM HUD synchronizes collected crystals and the active boss phase
 
 
 test("campaign retry snaps the camera to the restored checkpoint or fresh-start position",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/resetCombat\(fromCheckpoint=true\)/);assert.match(game,/const snapshot=fromCheckpoint\?this\.checkpointState:null,respawnX=snapshot\?this\.checkpointX:190/);assert.match(game,/this\.cameras\.main\.centerOn\(respawnX,H\/2\)/);});
+
+
+test("Phaser guard block applies knockback in the resolved away-from-impact direction",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.motion\.vx=Systems\.resolveGuardKnockback\(direction,45\)/);assert.doesNotMatch(game,/this\.motion\.vx=-direction\*45/);});
