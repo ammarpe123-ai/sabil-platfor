@@ -30,7 +30,7 @@ const PALETTES=Object.freeze({
   {sky:0x713b4c,ruins:0x603344,foreground:0x43263b,floor:0x704450,overlay:0x35152b,overlayAlpha:.14}
  ]})
 });
-function resolveVisualPalette(biome="moonlit-ruins",phase=0){const key=Object.prototype.hasOwnProperty.call(PALETTES,biome)?biome:"moonlit-ruins",index=Math.max(0,Math.min(3,Math.floor(Number(phase)||0))),base=PALETTES[key];return Object.freeze({biome:key,weather:base.weather,accent:base.accent,...base.phases[index]});}
+const PALETTE_CACHE=Object.create(null);function resolveVisualPalette(biome="moonlit-ruins",phase=0){const key=Object.prototype.hasOwnProperty.call(PALETTES,biome)?biome:"moonlit-ruins",index=Math.max(0,Math.min(3,Math.floor(Number(phase)||0))),cacheKey=key+":"+index;if(PALETTE_CACHE[cacheKey])return PALETTE_CACHE[cacheKey];const base=PALETTES[key];return PALETTE_CACHE[cacheKey]=Object.freeze({biome:key,phase:index,weather:base.weather,accent:base.accent,...base.phases[index]});}
 function resolveRenderScale(profileScale=1,devicePixelRatio=1){const scale=Number(profileScale)||1,dpr=Number(devicePixelRatio)||1;return Math.min(1.75,Math.max(.65,scale*Math.min(1.5,Math.max(1,dpr))));}
 function fitSpriteWidth(frameWidth,frameHeight,targetHeight){frameWidth=Math.max(1,Number(frameWidth)||1);frameHeight=Math.max(1,Number(frameHeight)||1);targetHeight=Math.max(1,Number(targetHeight)||1);return targetHeight*frameWidth/frameHeight;}
 function resolveParallaxProfile(worldWidth=8800){worldWidth=Math.max(960,Number(worldWidth)||8800);return Object.freeze({sky:.08,ruins:.22,distantMist:.34,midMist:.48,foreground:.62,nearMist:.82,mistCount:Math.max(6,Math.min(12,Math.ceil(worldWidth/1100))),worldWidth});}
