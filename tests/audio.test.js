@@ -1,0 +1,4 @@
+const test=require("node:test"),assert=require("node:assert/strict"),Audio=require("../game-phaser4-audio.js");
+test("audio engine exposes the combat, defense, pickup and campaign sound cues",()=>{for(const name of ["swing","heavy","enemyHit","hurt","parry","block","counter","dash","crystal","trap","break","boss","checkpoint","victory","defeat"])assert.ok(Audio.SOUND_MAP[name]);});
+test("audio engine safely degrades when Web Audio is unavailable",()=>{assert.equal(Audio.unlock(),false);assert.equal(Audio.play("swing"),false);assert.equal(Audio.play("not-a-sound"),false);assert.equal(Audio.getState().available,false);});
+test("mute state can be changed without requiring an audio device",()=>{assert.equal(Audio.setMuted(true),true);assert.equal(Audio.getState().muted,true);assert.equal(Audio.setMuted(false),false);assert.equal(Audio.getState().muted,false);Audio.destroy();});
