@@ -1,0 +1,4 @@
+const test=require("node:test"),assert=require("node:assert/strict"),World=require("../game-phaser4-world.js");
+test("the finite remaster campaign contains two boss encounters and starts incomplete",()=>{const world=World.createWorld(),bosses=world.enemies.filter(e=>e.type==="boss");assert.equal(bosses.length,2);assert.equal(World.isCampaignComplete(world),false);});
+test("campaign completes only after every boss is defeated, regardless of surviving minions",()=>{const world=World.createWorld(),bosses=world.enemies.filter(e=>e.type==="boss");bosses[0].alive=false;assert.equal(World.isCampaignComplete(world),false);bosses[1].alive=false;assert.equal(World.isCampaignComplete(world),true);});
+test("empty or malformed worlds never report a false campaign victory",()=>{assert.equal(World.isCampaignComplete({enemies:[]}),false);assert.equal(World.isCampaignComplete(null),false);assert.equal(World.isCampaignComplete({enemies:[{type:"melee",alive:false}]}),false);});
