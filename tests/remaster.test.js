@@ -76,3 +76,6 @@ test("remaster unlocks synthesized sound effects from the start gesture and wire
 
 
 test("remaster DOM HUD synchronizes collected crystals and the active boss phase",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8"),html=fs.readFileSync(path.join(root,"play-remaster.html"),"utf8");assert.match(html,/id="crystalValue"/);assert.match(html,/id="bossPhase"/);assert.match(game,/const crystal=document\.getElementById\("crystalValue"\)/);assert.match(game,/crystal\.textContent="◇ "\+this\.crystalCount/);assert.match(game,/const activeBoss=this\.world\.enemies\.find\(e=>e\.type==="boss"&&e\.alive\),bossFill=document\.getElementById\("bossHealthFill"\),phase=document\.getElementById\("bossPhase"\)/);assert.match(game,/phase\.textContent=activeBoss\?"فاز "\+\(activeBoss\.currentPhase\|\|1\)\+" از ۳"/);});
+
+
+test("campaign retry snaps the camera to the restored checkpoint or fresh-start position",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/resetCombat\(fromCheckpoint=true\)/);assert.match(game,/const snapshot=fromCheckpoint\?this\.checkpointState:null,respawnX=snapshot\?this\.checkpointX:190/);assert.match(game,/this\.cameras\.main\.centerOn\(respawnX,H\/2\)/);});
