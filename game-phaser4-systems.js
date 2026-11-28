@@ -20,7 +20,7 @@ const SPECIAL=Object.freeze({
  airCounter:{damage:42,reach:164,height:128,cooldown:.58,active:.21,kind:"air-counter"}
 });
 function createMotionState(x=190,y=438){return{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.12,jumpBuffer:0,dashTimer:0,dashCooldown:0,invuln:0,jumpHeld:false,airJumps:1,landImpact:0,runCycle:0};}
-function landMotion(s,y,impactSpeed=0){s.y=y;s.vy=0;s.onGround=true;s.coyote:.12;s.airJumps=1;s.landImpact=Math.max(s.landImpact||0,clamp(Math.max(0,impactSpeed)/1120,0,.85));return s;}
+function landMotion(s,y,impactSpeed=0){s.y=y;s.vy=0;s.onGround=true;s.coyote=Core.classicMovement.coyoteTime;s.airJumps=1;s.landImpact=Math.max(s.landImpact||0,clamp(Math.max(0,impactSpeed)/1120,0,.85));return s;}
 function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
  const P=Core.classicMovement;dt=clamp(dt,0,.033);const axis=clamp(input.axis||0,-1,1);
  s.dashCooldown=Math.max(0,s.dashCooldown-dt);s.invuln=Math.max(0,s.invuln-dt);s.landImpact=Math.max(0,(s.landImpact||0)-dt*2.8);
