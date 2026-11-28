@@ -29,16 +29,19 @@ const JOINTS=Object.freeze([
 const MOTOR_LIMITS=Object.freeze({stiffness:.105,damping:.026,maxTorque:.095});
 function resolveMotorTorque(currentAngle,targetAngle,angularVelocity=0,limits=MOTOR_LIMITS){if(!Number.isFinite(currentAngle)||!Number.isFinite(targetAngle)||!Number.isFinite(angularVelocity))return 0;const error=wrapAngle(targetAngle-currentAngle),value=error*limits.stiffness-angularVelocity*limits.damping;return clamp(value,-limits.maxTorque,limits.maxTorque);}
 function resolveRagdollPose({velocityX=0,runCycle=0,face=1,grounded=true,verticalSpeed=0,attacking=false,heavy=false,attackPhase=0,guarding=false,dodging=false,hurt=false,landing=0,limp=false}={}){
- const f=face<0?-1:1,speed=clamp((Number(velocityX)||0)/300,-1,1),moving=clamp(Math.abs(speed),0,1),gait=Math.sin((Number(runCycle)||0)*Math.PI*2)*moving,front="Right",back="Left",phase=clamp(Number(attackPhase)||0,0,1),crouch=clamp(Number(landing)||0,0,1);
- const p={pelvis:0,torso:-speed*.07,head:speed*.025,upperArmLeft:0,forearmLeft:0,upperArmRight:0,forearmRight:0,thighLeft:gait*.48,shinLeft:Math.max(0,-gait)*.68,thighRight:-gait*.48,shinRight:Math.max(0,gait)*.68};
- p[front==="Right"?"upperArmRight":"upperArmLeft"]=-f*(.08+Math.abs(gait)*.08);
- p[back==="Right"?"upperArmRight":"upperArmLeft"]=f*(.1+Math.abs(gait)*.08);
- if(!grounded){p.thighLeft+=.28;p.thighRight+=.28;p.shinLeft+=.52;p.shinRight+=.52;p.torso-=f*.06;}
- if(landing>0){p.torso+=f*.12*crouch;p.thighLeft+=.42*crouch;p.thighRight+=.42*crouch;p.shinLeft-=.32*crouch;p.shinRight-=.32*crouch;}
- if(guarding){p.torso+=f*.08;p[front==="Right"?"upperArmRight":"upperArmLeft"]=-f*.82;p[back==="Right"?"upperArmRight":"upperArmLeft"]=f*.55;p[front==="Right"?"forearmRight":"forearmLeft"]=-f*.55;p[back==="Right"?"forearmRight":"forearmLeft"]=f*.72;}
- if(attacking){p.torso-=f*(heavy?.2:.1);p[front==="Right"?"upperArmRight":"upperArmLeft"]=-f*(heavy?1.18:.82+phase*.28);p[front==="Right"?"forearmRight":"forearmLeft"]=-f*(heavy?1.35:1.02+phase*.32);p[back==="Right"?"upperArmRight":"upperArmLeft"]=f*.24;}
- if(dodging){p.torso=f*.34;p.pelvis=-f*.12;p.thighLeft+=.38;p.thighRight+=.38;p.shinLeft+=.42;p.shinRight+=.42;}
- if(hurt){p.torso=f*.34;p.head=-f*.18;p.upperArmLeft=-.82;p.upperArmRight=.82;p.forearmLeft=-.45;p.forearmRight=.45;p.thighLeft+=.16;p.thighRight+=.16;}
+ const facing=face<0?-1:1,localSpeed=clamp(((Number(velocityX)||0)*facing)/300,-1,1),moving=clamp(Math.abs(localSpeed),0,1),gait=Math.sin((Number(runCycle)||0)*Math.PI*2)*moving,front="Right",back="Left",phase=clamp(Number(attackPhase)||0,0,1),crouch=clamp(Number(landing)||0,0,1);
+ // Pose angles are rig-local. readRenderPose mirrors them for the facing direction;
+ // applying facing here as well would cancel that mirror and lean the hero the
+ // same world-space way while moving both left and right.
+ const p={pelvis:0,torso:-localSpeed*.07,head:localSpeed*.025,upperArmLeft:0,forearmLeft:0,upperArmRight:0,forearmRight:0,thighLeft:gait*.48,shinLeft:Math.max(0,-gait)*.68,thighRight:-gait*.48,shinRight:Math.max(0,gait)*.68};
+ p[front==="Right"?"upperArmRight":"upperArmLeft"]=-(.08+Math.abs(gait)*.08);
+ p[back==="Right"?"upperArmRight":"upperArmLeft"]=(.1+Math.abs(gait)*.08);
+ if(!grounded){p.thighLeft+=.28;p.thighRight+=.28;p.shinLeft+=.52;p.shinRight+=.52;p.torso-=.06;}
+ if(landing>0){p.torso+=.12*crouch;p.thighLeft+=.42*crouch;p.thighRight+=.42*crouch;p.shinLeft-=.32*crouch;p.shinRight-=.32*crouch;}
+ if(guarding){p.torso+=.08;p[front==="Right"?"upperArmRight":"upperArmLeft"]=-.82;p[back==="Right"?"upperArmRight":"upperArmLeft"]=.55;p[front==="Right"?"forearmRight":"forearmLeft"]=-.55;p[back==="Right"?"forearmRight":"forearmLeft"]=.72;}
+ if(attacking){p.torso-=(heavy?.2:.1);p[front==="Right"?"upperArmRight":"upperArmLeft"]=-(heavy?1.18:.82+phase*.28);p[front==="Right"?"forearmRight":"forearmLeft"]=-(heavy?1.35:1.02+phase*.32);p[back==="Right"?"upperArmRight":"upperArmLeft"]=.24;}
+ if(dodging){p.torso=.34;p.pelvis=-.12;p.thighLeft+=.38;p.thighRight+=.38;p.shinLeft+=.42;p.shinRight+=.42;}
+ if(hurt){p.torso=.34;p.head=-.18;p.upperArmLeft=-.82;p.upperArmRight=.82;p.forearmLeft=-.45;p.forearmRight=.45;p.thighLeft+=.16;p.thighRight+=.16;}
  return p;
 }
 function resolveRagdollImpact(damage=10,direction=1,kind="melee"){const scale=clamp((Number(damage)||0)/32,.2,2),dir=direction<0?-1:1,guarded=kind==="block"||kind==="parry";return{x:dir*scale*(guarded?.012:.035),y:-scale*(guarded?.006:.022),torque:-dir*scale*(guarded?.008:.026)};}
