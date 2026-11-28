@@ -69,7 +69,7 @@ function intersects(a,b){return !!a&&!!b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&
 function chargeReady(seconds){return seconds>=.42;}
 function guardOutcome(guarding,parryWindow,guardMeter,kind="melee"){if(!guarding||guardMeter<=0)return"hit";if(parryWindow>0)return"parry";return"block";}
 function resolveGuardKnockback(direction,strength=45){if(!Number.isFinite(direction)||!Number.isFinite(strength))return 0;return Math.sign(direction)*Math.max(0,strength);}
-function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"&&hero.y<groundY-25)return false;return Math.hypot(projectile.x-hero.x,projectile.y-(hero.y-48))<radius;}
+function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"){if(hero.y<groundY-25)return false;return Math.abs(projectile.x-hero.x)<radius+22;}return Math.hypot(projectile.x-hero.x,projectile.y-(hero.y-48))<radius;}
 function phaseAt(seconds,cycle=180){const t=((seconds%cycle)+cycle)%cycle,part=t/cycle;return{phase:Math.floor(part*4),progress:(part*4)%1,night:part<.25||part>=.75};}
 const api=Object.freeze({clamp,approach,resolveEnemyIdentity,resolveEnemyVisual,resolveHeroPose,resolveHeroTransition,resolveHeroTransform,resolveHeroClothPose,resolveWeaponPose,createMotionState,landMotion,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome,resolveGuardKnockback,projectileHitsHero});
 const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserSystems=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
