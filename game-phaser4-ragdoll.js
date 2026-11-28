@@ -57,7 +57,7 @@ function createRig(scene,x,y,{worldWidth=8800,groundY=438,platforms=[]}={}){
  let limp=false,destroyed=false;
  const rig={
   bodies,joints,anchor,staticBodies,
-  update(input={},dt=1/60){if(destroyed)return;if(input.limp){this.setLimp(true);return;}if(limp)this.setLimp(false);const tx=Number.isFinite(input.x)?input.x:x,ty=Number.isFinite(input.y)?input.y:y;anchor.pointA.x=tx;anchor.pointA.y=ty-55;const targets=resolveRagdollPose(input);for(const name of Object.keys(bodies)){const body=bodies[name],target=targets[name]||0;body.torque+=resolveMotorTorque(body.angle,target,body.angularVelocity);}},
+  update(input={},dt=1/60){if(destroyed)return;if(input.limp){this.setLimp(true);return;}if(limp)this.setLimp(false);if(!(dt>0))return;const tx=Number.isFinite(input.x)?input.x:x,ty=Number.isFinite(input.y)?input.y:y;anchor.pointA.x=tx;anchor.pointA.y=ty-55;const targets=resolveRagdollPose(input);for(const name of Object.keys(bodies)){const body=bodies[name],target=targets[name]||0;body.torque+=resolveMotorTorque(body.angle,target,body.angularVelocity);}},
   applyImpact(part="torso",direction=1,damage=10,kind="melee"){if(destroyed)return;const body=bodies[part]||bodies.torso,impulse=resolveRagdollImpact(damage,direction,kind);body.force.x+=impulse.x;body.force.y+=impulse.y;body.torque+=impulse.torque;},
   setLimp(value=true){if(destroyed)return;limp=!!value;anchor.stiffness=limp?0:.32;anchor.damping=limp?0:.22;if(!limp){anchor.pointA.x=x;anchor.pointA.y=y-55;}},
   readPose(){const torso=bodies.torso,pelvis=bodies.pelvis;return{torsoLean:clamp(torso.angle,-.55,.55),pelvisX:pelvis.position.x,pelvisY:pelvis.position.y,limp};},
