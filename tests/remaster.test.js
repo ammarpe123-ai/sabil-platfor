@@ -88,3 +88,6 @@ test("remaster simulation remains gated until the player explicitly presses Star
 
 
 test("remaster boss HUD only exposes the living boss when the player is within engagement range",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/e=>e\.type==="boss"&&e\.alive&&Math\.abs\(e\.x-this\.hero\.x\)<1000/);});
+
+
+test("remaster start gate freezes Matter physics before Start and keeps it frozen until simulation begins",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.matter\.world\.engine\.timing\.timeScale=0;this\.ragdollSkin=/);assert.match(game,/if\(!this\.started\)\{if\(this\.matter\?\.world\?\.engine\?\.timing\)this\.matter\.world\.engine\.timing\.timeScale=0;this\.drawHud\(\);return;\}/);assert.match(game,/this\.matter\.world\.engine\.timing\.timeScale=dt>0\?1:0/);});
