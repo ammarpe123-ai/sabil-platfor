@@ -67,3 +67,5 @@ test("remaster attack and enemy melee hitboxes cover the articulated hero silhou
 test("Matter simulation and ragdoll motors freeze together during combat hit-stop",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8"),ragdoll=fs.readFileSync(path.join(root,"game-phaser4-ragdoll.js"),"utf8");assert.match(game,/engine\.timing\.timeScale=dt>0\?1:0/);assert.match(game,/landing:this\.motion\.landImpact\|\|0\},dt\)/);assert.match(ragdoll,/if\(!\(dt>0\)\)return/);});
 
 test("enemy impact physics applies vertical lift and restores the ground baseline",()=>{const world=fs.readFileSync(path.join(root,"game-phaser4-world.js"),"utf8");assert.match(world,/const lift=impact\.lift\?\?/);assert.match(world,/e\.y\+=e\.vy\*dt/);assert.match(world,/e\.y=w\.groundY-e\.h;e\.vy=0/);});
+
+test("enemy vertical simulation retains airborne state at the jump apex",()=>{const world=fs.readFileSync(path.join(root,"game-phaser4-world.js"),"utf8");assert.match(world,/if\(e\.airborne\|\|e\.vy!==0\)/);assert.match(world,/e\.airborne=true/);assert.match(world,/e\.airborne=false/);});
