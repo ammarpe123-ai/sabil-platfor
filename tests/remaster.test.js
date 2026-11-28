@@ -85,3 +85,6 @@ test("Phaser guard block applies knockback in the resolved away-from-impact dire
 
 
 test("remaster simulation remains gated until the player explicitly presses Start",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.started=false/);assert.match(game,/if\(!this\.started\)\{this\.drawHud\(\);return;\}/);assert.match(game,/if\(scene\)scene\.started=true/);assert.ok(game.indexOf("if(!this.started){this.drawHud();return;}")<game.indexOf("this.updateCombat(dt)"));});
+
+
+test("remaster boss HUD only exposes the living boss when the player is within engagement range",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/e=>e\.type==="boss"&&e\.alive&&Math\.abs\(e\.x-this\.hero\.x\)<1000/);});
