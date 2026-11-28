@@ -5,7 +5,7 @@ const path=require("node:path");
 const sw=fs.readFileSync(path.join(__dirname,"..","sw.js"),"utf8");
 
 test("service worker matches versioned script and stylesheet URLs to precached shell entries",()=>{
- const matches=sw.match(/caches\\.match\\(event\\.request,\\{ignoreSearch:true\\}\\)/g)||[];
+ const matches=sw.match(/caches\.match\(event\.request,\{ignoreSearch:true\}\)/g)||[];
  assert.equal(matches.length,2);
 });
 
