@@ -17,20 +17,30 @@ const SPECIAL=Object.freeze({
  counter:{damage:38,reach:164,height:116,cooldown:.55,active:.2,kind:"counter"},
  airCounter:{damage:42,reach:164,height:128,cooldown:.58,active:.21,kind:"air-counter"}
 });
-function createMotionState(x=190,y=438){return{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.11,jumpBuffer:0,dashTimer:0,dashCooldown:0,invuln:0,jumpHeld:false};}
+function createMotionState(x=190,y=438){return{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.12,jumpBuffer:0,dashTimer:0,dashCooldown:0,invuln:0,jumpHeld:false,airJumps:0,landImpact:0,runCycle:0};}
 function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
- dt=clamp(dt,0,.05);s.dashCooldown=Math.max(0,s.dashCooldown-dt);s.invuln=Math.max(0,s.invuln-dt);
- if(input.jumpPressed)s.jumpBuffer=.13;else s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);
- if(s.onGround)s.coyote=.11;else s.coyote=Math.max(0,s.coyote-dt);
- if(input.dashPressed&&s.dashCooldown<=0&&s.dashTimer<=0){const dir=input.axis||s.face;s.face=dir||s.face;s.dashTimer=.19;s.dashCooldown=.78;s.invuln=Math.max(s.invuln,.23);s.vx=s.face*500;s.vy*=.2;}
- if(s.dashTimer>0){s.dashTimer=Math.max(0,s.dashTimer-dt);s.vx=s.face*500;}else{
-  if(input.axis)s.face=input.axis;const accel=s.onGround?1900:980,friction=s.onGround?2350:420;
-  s.vx=input.axis?approach(s.vx,input.axis*245,accel*dt):approach(s.vx,0,friction*dt);
-  if(s.jumpBuffer>0&&s.coyote>0){s.vy=-535;s.onGround=false;s.coyote=0;s.jumpBuffer=0;}
-  if(!input.jumpHeld&&s.vy< -230)s.vy=Math.max(s.vy,-230);s.vy=Math.min(980,s.vy+1480*dt);
+ dt=clamp(dt,0,.033);s.dashCooldown=Math.max(0,s.dashCooldown-dt);s.invuln=Math.max(0,s.invuln-dt);s.landImpact=Math.max(0,(s.landImpact||0)-dt*2.8);
+ if(input.jumpPressed)s.jumpBuffer=.14;else s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);
+ if(s.onGround)s.coyote=.12;else s.coyote=Math.max(0,s.coyote-dt);
+ if(input.axis)s.face=input.axis;
+ if(input.dashPressed&&s.dashCooldown<=0&&s.dashTimer<=0){const dir=input.axis||s.face;s.face=dir||s.face;s.dashTimer=.2;s.dashCooldown=.82;s.invuln=Math.max(s.invuln,.2);s.vx=s.face*545;s.vy*=.18;}
+ if(s.dashTimer>0){s.dashTimer=Math.max(0,s.dashTimer-dt);s.vx=s.face*545;}
+ else{
+  const wasGrounded=s.onGround;
+  const accel=wasGrounded?2200:1050,brake=wasGrounded?2850:520,max=wasGrounded?265:245;
+  if(input.axis)s.vx=approach(s.vx,input.axis*max,accel*dt);
+  else s.vx=approach(s.vx,0,brake*dt);
+  if(s.jumpBuffer>0&&s.coyote>0){s.vy=-565;s.onGround=false;s.coyote=0;s.jumpBuffer=0;s.jumpHeld=true;s.landImpact=0;}
+  else if(input.jumpPressed&&!s.onGround&&s.airJumps>0){s.vy=-525;s.airJumps--;s.jumpBuffer=0;}
+  if(!input.jumpHeld&&s.vy< -245)s.vy=Math.max(s.vy,-245);
+  const gravity=s.vy<0?(input.jumpHeld?1320:2050):1780;
+  s.vy=Math.min(1120,s.vy+gravity*dt);
  }
- s.x=clamp(s.x+s.vx*dt,world.minX,world.maxX);s.y+=s.vy*dt;s.onGround=false;
- if(s.y>=world.groundY){s.y=world.groundY;s.vy=0;s.onGround=true;}return s;
+ const prevY=s.y;s.x=clamp(s.x+s.vx*dt,world.minX,world.maxX);s.y+=s.vy*dt;s.onGround=false;
+ if(s.y>=world.groundY){if(!s.onGround&&s.vy>300)s.landImpact=Math.min(1,s.vy/1120);s.y=world.groundY;s.vy=0;s.onGround=true;s.airJumps=1;}
+ if(s.onGround&&Math.abs(s.vx)<8)s.vx=0;
+ s.runCycle=(s.runCycle||0)+Math.abs(s.vx)*dt/46;
+ return s;
 }
 function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1,elapsed:0,cancelDelay:0,cancelWindow:false};}
 function startAttack(s,options=false){
