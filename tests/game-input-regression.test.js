@@ -110,3 +110,6 @@ test("classic one-hit-per-swing tracking survives enemy array pruning without in
 
 
 test("classic game pauses its simulation when the document becomes hidden",()=>{assert.match(game,/document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden\)\{releaseAllInputs\(\);pause\(\);\}\}\)/);assert.match(game,/function pause\(\)\{if\(state!=="playing"\)return;state="paused"/);});
+
+
+test("classic blur and hidden-tab cleanup cancels a held charge instead of firing it",()=>{assert.match(game,/const releaseAllInputs=\(\)=>\{Object\.keys\(keys\)\.forEach\(k=>keys\[k\]=false\);p\.attackHeld=false;p\.chargeTime=0;p\.charging=false;guardEnd\(\);releaseTouchControls\.forEach\(release=>release\(\)\)\}/);assert.doesNotMatch(game,/const releaseAllInputs=\(\)=>\{[^}]*releaseAttack\(\)/);});
