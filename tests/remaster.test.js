@@ -82,3 +82,6 @@ test("campaign retry snaps the camera to the restored checkpoint or fresh-start 
 
 
 test("Phaser guard block applies knockback in the resolved away-from-impact direction",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.motion\.vx=Systems\.resolveGuardKnockback\(direction,45\)/);assert.doesNotMatch(game,/this\.motion\.vx=-direction\*45/);});
+
+
+test("remaster simulation remains gated until the player explicitly presses Start",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.started=false/);assert.match(game,/if\(!this\.started\)\{this\.drawHud\(\);return;\}/);assert.match(game,/if\(scene\)scene\.started=true/);assert.ok(game.indexOf("if(!this.started){this.drawHud();return;}")<game.indexOf("this.updateCombat(dt)"));});
