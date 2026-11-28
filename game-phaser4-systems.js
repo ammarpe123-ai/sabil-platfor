@@ -15,6 +15,7 @@ const SPECIAL=Object.freeze({
  air:{damage:21,reach:118,height:106,cooldown:.34,active:.17,kind:"air"},
  airFinisher:{damage:29,reach:142,height:116,cooldown:.48,active:.2,kind:"air-finisher"},
  counter:{damage:38,reach:164,height:116,cooldown:.55,active:.2,kind:"counter"},
+ comboFinisher:{damage:52,reach:176,height:132,cooldown:.68,active:.23,kind:"combo-finisher"},
  airCounter:{damage:42,reach:164,height:128,cooldown:.58,active:.21,kind:"air-counter"}
 });
 function createMotionState(x=190,y=438){return{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.12,jumpBuffer:0,dashTimer:0,dashCooldown:0,invuln:0,jumpHeld:false,airJumps:0,landImpact:0,runCycle:0};}
@@ -41,18 +42,21 @@ function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
  s.runCycle=(s.runCycle||0)+Math.abs(s.vx)*dt/46;
  return s;
 }
-function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1,elapsed:0,cancelDelay:0,cancelWindow:false};}
+function createCombatState(){return{comboIndex:0,comboWindow:0,cooldown:0,active:0,profile:null,hitTargets:[],heavyCooldown:0,airChain:-1,elapsed:0,cancelDelay:0,cancelWindow:false,sequence:[],sequenceTimer:0,discoveredCombos:0};}
 function startAttack(s,options=false){
  const o=typeof options==="boolean"?{heavy:options}:options||{};if(s.cooldown>0&&!s.cancelWindow)return null;
  let p;
- if(o.counter)p=o.air?SPECIAL.airCounter:SPECIAL.counter;
+ if(!o.counter&&!o.charged&&!o.air){if(s.sequenceTimer<=0)s.sequence=[];s.sequence.push(o.heavy?"H":"L");s.sequence=s.sequence.slice(-3);s.sequenceTimer=1.25;}
+ const secretCombo=!o.counter&&!o.charged&&!o.air&&s.sequence.join("")==="LHL";
+ if(secretCombo){p=SPECIAL.comboFinisher;s.discoveredCombos=(s.discoveredCombos||0)+1;s.sequence=[];s.sequenceTimer=0;}
+ else if(o.counter)p=o.air?SPECIAL.airCounter:SPECIAL.counter;
  else if(o.charged)p=SPECIAL.charged;
  else if(o.air){s.airChain=(s.airChain+1)%2;p=s.airChain?SPECIAL.airFinisher:SPECIAL.air;}
  else if(o.heavy)p=SPECIAL.heavy;
  else{s.comboIndex=s.comboWindow>0?(s.comboIndex+1)%6:0;p=PROFILES[s.comboIndex];}
  s.profile={...p};s.cooldown=p.cooldown;s.comboWindow=1.02;s.active=p.active;s.hitTargets=[];s.elapsed=0;s.cancelDelay=p.active+.065;s.cancelWindow=false;return s.profile;
 }
-function stepCombat(s,dt){s.cooldown=Math.max(0,s.cooldown-dt);s.comboWindow=Math.max(0,s.comboWindow-dt);s.active=Math.max(0,s.active-dt);s.elapsed+=dt;s.cancelWindow=s.cooldown>0&&s.elapsed>=s.cancelDelay;if(s.active===0)s.profile=null;}
+function stepCombat(s,dt){s.cooldown=Math.max(0,s.cooldown-dt);s.comboWindow=Math.max(0,s.comboWindow-dt);s.sequenceTimer=Math.max(0,(s.sequenceTimer||0)-dt);if(s.sequenceTimer<=0)s.sequence=[];s.active=Math.max(0,s.active-dt);s.elapsed+=dt;s.cancelWindow=s.cooldown>0&&s.elapsed>=s.cancelDelay;if(s.active===0)s.profile=null;}
 function attackBox(hero,profile){if(!profile)return null;const bodyHeight=hero.bodyHeight||96;const y=hero.y-(bodyHeight-8)+(bodyHeight-profile.height)/2;return{x:hero.face>0?hero.x+16:hero.x-profile.reach-16,y,w:profile.reach,h:profile.height};}
 function intersects(a,b){return !!a&&!!b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 function chargeReady(seconds){return seconds>=.42;}
