@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080914">
+<title>سبیل | ریمستر گرافیکی</title>
+<link rel="stylesheet" href="game.css?v=20261128-remaster">
+<link rel="stylesheet" href="game-phaser4.css?v=20261128-remaster">
+<style>
+#stage4{position:absolute;inset:0;z-index:1;overflow:hidden;background:#080914}
+#stage4 canvas{display:block;width:auto!important;height:auto!important;max-width:100%;max-height:100%;margin:auto;touch-action:none}
+.engine-status{position:absolute;z-index:5;left:14px;top:calc(68px + env(safe-area-inset-top));padding:5px 9px;border:1px solid #9de9e455;border-radius:20px;background:#090d1bdc;color:#9be6df;font-size:8px;pointer-events:none}
+#qualityWrap{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;color:#aeb5ca;font-size:10px}
+#qualitySelect{padding:7px 10px;border:1px solid #bba8ff55;border-radius:8px;background:#17172c;color:#f5efff;font:inherit}
+#remasterBadge{position:absolute;z-index:5;right:14px;top:calc(68px + env(safe-area-inset-top));padding:5px 9px;border:1px solid #bba8ff55;border-radius:20px;background:#151027d9;color:#d9caff;font-size:8px;pointer-events:none}
+#gameShell:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 48%,#03061030 82%,#02040b88 120%)}
+.hud,.boss-hud,.toast,.overlay,.touch,.footer{z-index:4}.overlay{z-index:8}
+@media(max-height:430px) and (orientation:landscape){.engine-status,#remasterBadge{top:52px}}
+</style>
+</head>
+<body>
+<main id="gameShell">
+<div id="stage4"></div>
+<div class="vignette"></div>
+<header class="hud">
+<a href="play-classic.html" class="back" aria-label="بازگشت به نسخه کلاسیک">×</a>
+<div class="hud-title"><b>معبد سایه‌ها · ریمستر</b><small>Phaser 4.2.1 · گرافیک نسل تازه</small></div>
+<div class="progress"><i id="distanceBar"></i></div>
+<div class="stats"><span id="healthValue">♥ ۱۰۰٪</span><span id="crystalValue">◇ ۰</span><span id="guardValue">◆ ۱۰۰٪</span></div>
+<button id="pauseBtn" class="hud-btn" aria-label="مکث">Ⅱ</button>
+<button id="fullscreenBtn" class="hud-btn" aria-label="تمام صفحه">⛶</button>
+</header>
+<div id="remasterBadge">REMASTER PREVIEW</div>
+<div class="engine-status"><span id="engineStatus" data-error-code="phaser4-cdn-failed">در حال آماده‌سازی موتور گرافیکی…</span> · FPS <span id="fpsValue">--</span></div>
+<div class="boss-hud" id="bossHud"><div class="boss-meta"><b>نگهبان معبد</b><small id="bossPhase">فاز ۱ از ۳</small></div><div class="boss-track"><i id="bossHealthFill"></i></div></div>
+<div class="toast" id="gameToast"></div>
+<div class="overlay" id="gameOverlay">
+<section class="panel">
+<small class="kicker">SABIL ORIGINAL · GRAPHICAL REMASTER</small>
+<div class="symbol">س</div>
+<h1 id="overlayTitle">معبد سایه‌ها</h1>
+<p id="overlayText">نسخهٔ ریمستر گرافیکی سبیل؛ با محیط چندلایه، نورپردازی، آب‌وهوا و جلوه‌های مبارزه. نسخهٔ کلاسیک همچنان محفوظ است.</p>
+<div id="qualityWrap"><label for="qualitySelect">کیفیت گرافیک</label><select id="qualitySelect"><option value="auto">خودکار</option><option value="low">اقتصادی</option><option value="balanced">متعادل</option><option value="ultra">حداکثر</option></select></div>
+<div class="hints"><span>حرکت <b>← →</b></span><span>پرش <b>Space</b></span><span>ضربه <b>J</b></span><span>ضربه سنگین <b>K</b></span></div>
+<button id="startBtn" class="start">شروع ریمستر ←</button>
+<a href="play-classic.html" class="home">بازگشت به نسخهٔ کلاسیک</a>
+</section>
+</div>
+<div class="touch">
+<div class="move" aria-label="کنترل حرکت"><button data-control="left" aria-label="چپ">←</button><button data-control="right" aria-label="راست">→</button></div>
+<div class="actions"><button data-control="dash" class="dash" aria-label="جاخالی">➤</button><button data-control="guard" class="guard" aria-label="دفاع">◈</button><button data-control="attack" class="attack" aria-label="ضربه سبک">⚔</button><button data-control="heavy" class="heavy" aria-label="ضربه سنگین">✦</button><button data-control="jump" class="jump" aria-label="پرش">↑</button></div>
+</div>
+<div class="footer"><span>سبیل · ریمستر گرافیکی آزمایشی</span><span>نسخهٔ کلاسیک همچنان در دسترس است</span></div>
+</main>
+<script src="remaster-settings.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js" onerror="document.getElementById('engineStatus').textContent='بارگذاری Phaser ناموفق بود؛ نسخه کلاسیک را اجرا کن.'"></script>
+<script src="game-phaser4-systems.js?v=20261128-remaster"></script>
+<script src="game-phaser4-world.js?v=20261128-remaster"></script>
+<script src="game-phaser4.js?v=20261128-remaster"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body></html>
