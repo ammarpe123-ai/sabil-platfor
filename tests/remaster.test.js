@@ -84,7 +84,7 @@ test("campaign retry snaps the camera to the restored checkpoint or fresh-start 
 test("Phaser guard block applies knockback in the resolved away-from-impact direction",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.motion\.vx=Systems\.resolveGuardKnockback\(direction,45\)/);assert.doesNotMatch(game,/this\.motion\.vx=-direction\*45/);});
 
 
-test("remaster simulation remains gated until the player explicitly presses Start",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.started=false/);assert.match(game,/if\(!this\.started\)\{this\.drawHud\(\);return;\}/);assert.match(game,/if\(scene\)scene\.started=true/);assert.ok(game.indexOf("if(!this.started){this.drawHud();return;}")<game.indexOf("this.updateCombat(dt)"));});
+test("remaster simulation remains gated until the player explicitly presses Start",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/this\.started=false/);assert.match(game,/if\(!this\.started\)\{if\(this\.matter\?\.world\?\.engine\?\.timing\)this\.matter\.world\.engine\.timing\.timeScale=0;this\.drawHud\(\);return;\}/);assert.match(game,/if\(scene\)scene\.started=true/);assert.ok(game.indexOf("if(!this.started){if(this.matter?.world?.engine?.timing)this.matter.world.engine.timing.timeScale=0;this.drawHud();return;}")<game.indexOf("this.updateCombat(dt)"));});
 
 
 test("remaster boss HUD only exposes the living boss when the player is within engagement range",()=>{const game=fs.readFileSync(path.join(root,"game-phaser4.js"),"utf8");assert.match(game,/e=>e\.type==="boss"&&e\.alive&&Math\.abs\(e\.x-this\.hero\.x\)<1000/);});
