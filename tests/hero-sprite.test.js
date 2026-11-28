@@ -6,14 +6,14 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("hero vector sprite atlas has six animation poses and is preloaded", () => {
+test("hero vector sprite atlas has nine animation poses and is preloaded", () => {
   const game = read("game.js");
   const svg = read("assets/hero-warrior.svg");
   assert.ok(game.includes('heroSprite.src="./assets/hero-warrior.svg"'));
   assert.ok(game.includes("ctx.drawImage(heroSprite,frame*128,0,128,256"));
   assert.ok(game.includes("p.guarding||p.parryWindow>0"));
-  assert.match(svg, /viewBox="0 0 768 256"/);
-  assert.equal((svg.split('<g transform="translate(').length - 1), 5);
+  assert.match(svg, /viewBox="0 0 1152 256"/);
+  assert.equal((svg.split('<g transform="translate(').length - 1), 8);
   assert.ok(svg.includes('id="frame0"'));
   assert.ok(svg.includes('translate(640 0)'));
 });
