@@ -44,11 +44,11 @@ function startAttack(s,options=false){
  s.profile={...p};s.cooldown=p.cooldown;s.comboWindow=1.02;s.active=p.active;s.hitTargets=[];s.elapsed=0;s.cancelDelay=p.active+.065;s.cancelWindow=false;return s.profile;
 }
 function stepCombat(s,dt){s.cooldown=Math.max(0,s.cooldown-dt);s.comboWindow=Math.max(0,s.comboWindow-dt);s.active=Math.max(0,s.active-dt);s.elapsed+=dt;s.cancelWindow=s.cooldown>0&&s.elapsed>=s.cancelDelay;if(s.active===0)s.profile=null;}
-function attackBox(hero,profile){if(!profile)return null;const bodyHeight=hero.bodyHeight||96;const y=hero.y-(bodyHeight-8)+(bodyHeight-profile.height)/2;return{x:hero.face>0?hero.x+16:hero.x-profile.reach+16,y,w:profile.reach,h:profile.height};}
+function attackBox(hero,profile){if(!profile)return null;const bodyHeight=hero.bodyHeight||96;const y=hero.y-(bodyHeight-8)+(bodyHeight-profile.height)/2;return{x:hero.face>0?hero.x+16:hero.x-profile.reach-16,y,w:profile.reach,h:profile.height};}
 function intersects(a,b){return !!a&&!!b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 function chargeReady(seconds){return seconds>=.42;}
 function guardOutcome(guarding,parryWindow,guardMeter,kind="melee"){if(!guarding||guardMeter<=0)return"hit";if(parryWindow>0)return"parry";return"block";}
-function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"&&hero.y<groundY-25)return false;return Math.hypot(projectile.x-(hero.x+17),projectile.y-(hero.y-28))<radius;}
+function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"&&hero.y<groundY-25)return false;return Math.hypot(projectile.x-hero.x,projectile.y-(hero.y-28))<radius;}
 function phaseAt(seconds,cycle=180){const t=((seconds%cycle)+cycle)%cycle,part=t/cycle;return{phase:Math.floor(part*4),progress:(part*4)%1,night:part<.25||part>=.75};}
 const api=Object.freeze({clamp,approach,createMotionState,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome,projectileHitsHero});
 const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserSystems=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
