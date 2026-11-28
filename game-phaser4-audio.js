@@ -24,7 +24,7 @@ function noise(event,when){const source=context.createBufferSource(),filter=cont
 function play(name){if(muted||!context||context.state!=="running")return false;const events=SOUND_MAP[name];if(!events)return false;const now=context.currentTime;for(const event of events){if(event.type==="tone")tone(event,now);else if(event.type==="noise")noise(event,now);}return true;}
 function setMuted(value){muted=!!value;if(master&&context){const t=context.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(muted?0:.18,t,.025);}return muted;}
 function getState(){return{available:!!context,unlocked:!!context&&context.state==="running",muted,names:Object.keys(SOUND_MAP)};}
-function destroy(){if(context){const old=context;context=null;master=null;noiseBuffer=null;old.close?.().catch?.(()=>{});}}
+function destroy(){if(context){const old=context;context=null;master=null;noiseBuffer=null;const closing=old.close?.();closing?.catch?.(()=>{});}}
 const api=Object.freeze({SOUND_MAP,unlock,play,setMuted,getState,destroy});
 const root=typeof window!=="undefined"?window:globalThis;root.SabilAudio=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
