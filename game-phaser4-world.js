@@ -17,8 +17,8 @@ function updateEnemies(w,dt,hero){const attacks=[];dt=clamp(dt,0,.05);for(const 
  if(e.windup>0){e.windup-=dt;e.state="windup";e.vx=approach(e.vx,0,900*dt);if(e.windup<=0){
   if(boss&&pattern.attack==="orb"){for(let shot=0;shot<pattern.shots;shot++){const offset=(shot-(pattern.shots-1)/2)*pattern.spread;attacks.push({enemy:e,kind:"orb",damage:1,direction:dir,offset,speedScale:pattern.speedScale});}}
   else if(boss&&pattern.attack==="shockwave"){for(let wave=0;wave<pattern.waves;wave++)attacks.push({enemy:e,kind:"shockwave",damage:1,direction:dir,spawnShift:dir*wave*30,speedScale:pattern.speedScale});}
-  else if(boss){e.vx=dir*pattern.lunge*4;const impactDistance=Math.max(0,Math.abs(dx)-pattern.lunge);if(impactDistance<pattern.reach&&Math.abs(dy)<125)attacks.push({enemy:e,kind:"melee",damage:pattern.damage,direction:dir});}
-  else if(e.type==="melee"){e.vx=dir*230;if(Math.abs(dx)<112&&Math.abs(dy)<105)attacks.push({enemy:e,kind:"melee",damage:1,direction:dir});}
+  else if(boss){e.vx=dir*pattern.lunge*4;const impactDistance=Math.max(0,Math.abs(dx)-pattern.lunge);if(impactDistance<pattern.reach&&Math.abs(dy)<125)attacks.push({enemy:e,kind:"melee",damage:pattern.damage,direction:dir,reach:pattern.reach});}
+  else if(e.type==="melee"){e.vx=dir*230;if(Math.abs(dx)<112&&Math.abs(dy)<105)attacks.push({enemy:e,kind:"melee",damage:1,direction:dir,reach:100});}
   else attacks.push({enemy:e,kind:e.type==="archer"?"arrow":"orb",damage:1,direction:dir});
   e.cooldown=pattern.cooldown;e.recovery=boss?.32:.24;e.state="recovery";
  }}
@@ -34,6 +34,7 @@ function updateEnemies(w,dt,hero){const attacks=[];dt=clamp(dt,0,.05);for(const 
  }
  e.x=clamp(e.x+(e.vx||0)*dt,e.minX,e.maxX);e.moveAmount=Math.min(1,Math.abs(e.x-startX)/Math.max(.001,dt*140));e.face=dir;
  }return attacks;}
+function enemyMeleeHitsHero(e,hero,reach=100){const body={x:hero.x-17,y:hero.y-88,w:34,h:80},attack={x:e.face>=0?e.x+e.w-8:e.x-reach+8,y:e.y+8,w:reach,h:Math.max(20,e.h-16)};return body.x<attack.x+attack.w&&body.x+body.w>attack.x&&body.y<attack.y+attack.h&&body.y+body.h>attack.y;}
 function damageEnemy(e,damage,impact={}){if(!e||!e.alive)return false;const kind=impact.kind||"light",heavy=["heavy","charged","air-finisher","counter","air-counter"].includes(kind),boss=e.type==="boss";let dealt=damage;if(boss&&e.armor>0){if(heavy)e.armor=Math.max(0,e.armor-(kind==="charged"?2:1));else dealt=0;}e.hp=Math.max(0,e.hp-dealt);e.flash=.22;e.stagger=(e.stagger||0)+(heavy?2:1);const force=impact.face?impact.face*(impact.force||(heavy?300:155)):0;e.knockback=clamp((e.knockback||0)+force,-300,300);const stun=boss?(e.armor===0?(heavy?.52:.22):.06):(heavy?.4:.22);e.stun=Math.max(e.stun||0,stun);if(e.hp===0)e.alive=false;return true;}
 function resetEnemies(w){for(const e of w.enemies){e.x=e.baseX;e.alive=true;e.hp=e.maxHp;e.cooldown=1;e.windup=0;e.stun=0;e.flash=0;e.stagger=0;e.knockback=0;e.armor=e.armorMax||0;e.aim=0;e.moveAmount=0;e.currentPhase=1;}return w.enemies;}
-const api=Object.freeze({createWorld,landOnPlatform,collectCrystals,hitHazard,biomeAt,updateEnemies,damageEnemy,resetEnemies,bossPhase,bossAttackProfile,enemyProfile,clamp});const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserWorld=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;})();
+const api=Object.freeze({createWorld,landOnPlatform,collectCrystals,hitHazard,biomeAt,updateEnemies,enemyMeleeHitsHero,damageEnemy,resetEnemies,bossPhase,bossAttackProfile,enemyProfile,clamp});const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserWorld=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;})();
