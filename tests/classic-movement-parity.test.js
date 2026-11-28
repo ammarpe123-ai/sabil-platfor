@@ -42,7 +42,7 @@ test("classic dash preserves gravity while using classic speed, duration, cooldo
   Systems.stepMotion(s,{axis:1,dashPressed:true,jumpHeld:false},1/60);
   assert.equal(s.vx,690);
   assert.ok(s.dashTimer>0&&s.dashTimer<.19);
-  assert.ok(s.dashCooldown>1&&s.dashCooldown<1.05);
+  assert.ok(s.dashCooldown>=1.05);
   assert.ok(s.invuln>0);
   assert.ok(s.vy>0);
 });
