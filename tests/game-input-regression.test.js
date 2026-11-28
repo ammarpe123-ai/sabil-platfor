@@ -113,3 +113,6 @@ test("classic game pauses its simulation when the document becomes hidden",()=>{
 
 
 test("classic blur and hidden-tab cleanup cancels a held charge instead of firing it",()=>{assert.match(game,/const releaseAllInputs=\(\)=>\{Object\.keys\(keys\)\.forEach\(k=>keys\[k\]=false\);p\.attackHeld=false;p\.chargeTime=0;p\.charging=false;guardEnd\(\);releaseTouchControls\.forEach\(release=>release\(\)\)\}/);assert.doesNotMatch(game,/const releaseAllInputs=\(\)=>\{[^}]*releaseAttack\(\)/);});
+
+
+test("classic game pauses on window blur even when document visibility does not change",()=>{assert.match(game,/window\.addEventListener\("blur",\(\)=>\{releaseAllInputs\(\);pause\(\);\}\)/);assert.match(game,/function pause\(\)\{if\(state!=="playing"\)return;state="paused"/);});
