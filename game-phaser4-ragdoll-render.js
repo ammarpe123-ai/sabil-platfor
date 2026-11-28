@@ -10,7 +10,7 @@ function drawHead(g,head,face){g.fillStyle(PALETTE.outline,.98);g.fillCircle(hea
 function drawJoint(g,x,y,r,color=PALETTE.armorLight){g.fillStyle(PALETTE.outline,.98);g.fillCircle(x,y,r+3);g.fillStyle(color,1);g.fillCircle(x,y,r);g.lineStyle(1.5,PALETTE.edge,.8);g.strokeCircle(x,y,r);}
 function createSkin(scene,rig,weapon){
  if(!scene||!scene.add||typeof scene.add.graphics!=="function"||!rig||typeof rig.readRenderPose!=="function")throw new Error("A Phaser scene and active Sabil ragdoll rig are required");
- const graphics=scene.add.graphics();graphics.setDepth?.(2);weapon?.setDepth?.(3);weapon?.setScale?.(.82);
+ const graphics=scene.add.graphics();graphics.setDepth?.(2);weapon?.setDepth?.(3);
  let destroyed=false;
  const api={
   graphics,weapon,
@@ -34,6 +34,7 @@ function createSkin(scene,rig,weapon){
   },
   destroy(){if(destroyed)return;destroyed=true;graphics.destroy?.();}
  };
+ scene.events?.once?.("shutdown",()=>api.destroy());
  return api;
 }
 const api=Object.freeze({PALETTE,segmentEnds,handAnchor,createSkin});
