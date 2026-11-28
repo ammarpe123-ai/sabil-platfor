@@ -19,6 +19,8 @@ const SPECIAL=Object.freeze({
  comboFinisher:{damage:52,reach:176,height:132,cooldown:.68,active:.23,kind:"combo-finisher"},
  airCounter:{damage:42,reach:164,height:128,cooldown:.58,active:.21,kind:"air-counter"}
 });
+function resolveHeroPose({attacking=false,guarding=false,airborne=false,moving=false,runCycle=0}={}){if(attacking)return 3;if(guarding)return 4;if(airborne)return 5;if(moving)return Math.floor((Number(runCycle)||0)*.62)%2?2:1;return 0;}
+function resolveHeroTransform({width=48,height=96,time=0,speed=0,airborne=false,verticalSpeed=0,dodging=false,face=1,landImpact=0}={}){const moving=Math.abs(speed)>28,impact=clamp(Number(landImpact)||0,0,.85),pulse=moving?1+Math.sin(time*8)*.012:1+Math.sin(time*2.4)*.009,squash=1-impact*.035;return{scaleX:width/128*pulse*squash,scaleY:height/256*pulse*(1+impact*.07),angle:dodging?-face*18:airborne?(verticalSpeed<0?-9:8):moving?Math.sin(time*8)*2.4:Math.sin(time*2.2)*.7,y:dodging?-4:airborne?(verticalSpeed<0?-2:1):-impact*3};}
 function createMotionState(x=190,y=438){return{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.12,jumpBuffer:0,dashTimer:0,dashCooldown:0,invuln:0,jumpHeld:false,landImpact:0,runCycle:0};}
 function landMotion(s,y,impactSpeed=0){s.y=y;s.vy=0;s.onGround=true;s.coyote=Core.classicMovement.coyoteTime;s.landImpact=Math.max(s.landImpact||0,clamp(Math.max(0,impactSpeed)/1120,0,.85));return s;}
 function stepMotion(s,input,dt,world={minX:45,maxX:2920,groundY:438}){
@@ -64,6 +66,6 @@ function chargeReady(seconds){return seconds>=.42;}
 function guardOutcome(guarding,parryWindow,guardMeter,kind="melee"){if(!guarding||guardMeter<=0)return"hit";if(parryWindow>0)return"parry";return"block";}
 function projectileHitsHero(projectile,hero,groundY=438,radius=23){if(projectile.kind==="shockwave"&&hero.y<groundY-25)return false;return Math.hypot(projectile.x-hero.x,projectile.y-(hero.y-48))<radius;}
 function phaseAt(seconds,cycle=180){const t=((seconds%cycle)+cycle)%cycle,part=t/cycle;return{phase:Math.floor(part*4),progress:(part*4)%1,night:part<.25||part>=.75};}
-const api=Object.freeze({clamp,approach,createMotionState,landMotion,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome,projectileHitsHero});
+const api=Object.freeze({clamp,approach,resolveHeroPose,resolveHeroTransform,createMotionState,landMotion,stepMotion,createCombatState,startAttack,stepCombat,attackBox,intersects,phaseAt,attackProfiles:PROFILES,specialProfiles:SPECIAL,chargeReady,guardOutcome,projectileHitsHero});
 const root=typeof window!=="undefined"?window:globalThis;root.SabilPhaserSystems=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
