@@ -79,3 +79,6 @@ test("enemy identity palette separates every archetype and keeps boss armor meta
 
 
 test("guard knockback always pushes the hero away from the incoming hit direction",()=>{assert.equal(S.resolveGuardKnockback(-1),-45);assert.equal(S.resolveGuardKnockback(1),45);assert.equal(S.resolveGuardKnockback(0),0);assert.equal(S.resolveGuardKnockback(-1,20),-20);assert.equal(S.resolveGuardKnockback(1,-20),0);assert.equal(S.resolveGuardKnockback(NaN,45),0);});
+
+
+test("ground shockwave collision uses the floor lane and horizontal overlap, not torso-center distance",()=>{const hit=S.projectileHitsHero,waveY=438-14;assert.equal(hit({kind:"shockwave",x:207,y:waveY},{x:190,y:438}),true);assert.equal(hit({kind:"shockwave",x:234,y:waveY},{x:190,y:438}),true);assert.equal(hit({kind:"shockwave",x:236,y:waveY},{x:190,y:438}),false);assert.equal(hit({kind:"shockwave",x:207,y:waveY},{x:190,y:350}),false);});
